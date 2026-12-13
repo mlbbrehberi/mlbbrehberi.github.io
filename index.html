@@ -1296,7 +1296,7 @@ setTimeout(loadAdmin,0);
 const GFORM="https://docs.google.com/forms/d/e/1FAIpQLSfnb8YiKHXoYAt2exjbBUCPH_ijlZQhyLRc3qguQVszDR3Cpw/viewform?embedded=true";  /* Google Form gömme adresi */
 const ON_CLAUDE=!!(window.claude&&window.claude.use);
 if(!ON_CLAUDE&&GFORM){
- $("#rform").hidden=true;$("#adm").hidden=true;
+ $("#rform").style.display="none";$("#adm").style.display="none";
  $("#gform").hidden=false;
  $("#gform").innerHTML=`<iframe src="${GFORM}" style="width:100%;max-width:680px;height:1150px;border:0;border-radius:16px;background:#fff" loading="lazy" title="Hata Bildir"></iframe>`;
 }
