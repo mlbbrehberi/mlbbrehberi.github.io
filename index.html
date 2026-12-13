@@ -1221,7 +1221,7 @@ function openHero(name){
  cur=name;
  const h=H.find(x=>x.n===name),p=P[h.p];
  const em=EM[p.e[0]];
- const spells=p.s.map(s=>`<div class="mini">${tile(G[SP[s][0]],"#f2bd4b","ic",46)}<div><b>${sname(s)}</b><small>${X(SP[s][3])}</small></div></div>`).join("");
+ const spells=p.s.map(s=>`<div class="mini">${tile(G[SP[s][0]],"#f2bd4b","ic",46)}<div><b>${sname(s)}</b>${L!=="en"?` <span style="color:var(--mu);font-size:11px">(${s})</span>`:""}<small>${X(SP[s][3])}</small></div></div>`).join("");
  const thr=threatsOf(h);
  $("#mb").innerHTML=`
  <div class="hero-top">${avatar(h,88)}<div><h2>${h.n}</h2><div class="meta">${h.r.map(RN).join(" · ")} &nbsp;|&nbsp; ${T("dmg")}: ${dmgName(h.d)}</div>${h.nw?`<div class="meta" style="color:var(--gold)">${T("soonNote")}</div>`:""}<button class="fvb" id="mfav">${starSvg(FAV.has(h.n))}${FAV.has(h.n)?(L==="en"?"In favorites":"Favorilerde"):(L==="en"?"Add to favorites":"Favorilere ekle")}</button> <button class="fvb" id="mcmp">⚖️ ${T("tK")}</button></div></div>
@@ -1230,7 +1230,7 @@ function openHero(name){
   <div class="sec"><h4>${T("build")} <span class="tot">${T("total")}: 💰 ${p.b.reduce((a,n)=>a+price(n),0).toLocaleString("tr-TR")}</span></h4><div class="build">${p.b.map((n,i)=>bslot(n,i+1)).join("")}</div><div id="tip"></div><p class="meta">${T("tap")}</p></div>
   <div class="sec"><h4>${T("alt")}</h4><div class="alt">${p.a.map(n=>bslot(n)).join("")}</div>${p.roam?`<p class="meta" style="margin-top:10px">${T("roam")}</p>`:""}</div>
   <div class="sec duo">
-   <div><h4>${T("emb")}</h4><div class="mini">${tile(G[em[3]],em[2],"ic",46)}<div><b>${X(em)}</b><small>${X(em[4])}</small></div></div>
+   <div><h4>${T("emb")}</h4><div class="mini">${tile(G[em[3]],em[2],"ic",46)}<div><b>${X(em)}</b>${L!=="en"?` <span style="color:var(--mu);font-size:11px">(${em[1]})</span>`:""}<small>${X(em[4])}</small></div></div>
     <div class="tal">${p.e.slice(1).map((t,i)=>`<div class="trow">${ticon(t,34)}<div><i>${i+1}</i>${tname(t)}${L!=="en"?` <span style="color:var(--mu);font-size:11px">(${t})</span>`:""} <span style="color:var(--mu)">— ${X(TL[t][2])}</span></div></div>`).join("")}</div></div>
    <div><h4>${T("spell")}</h4><div style="display:grid;gap:8px">${spells}</div></div>
   </div>
