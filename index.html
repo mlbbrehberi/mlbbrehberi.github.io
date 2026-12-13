@@ -85,12 +85,17 @@ section{display:none}section.on{display:block}
 .h .n{font-weight:700;font-size:14px;line-height:1.2}
 .h .r{color:var(--mu);font-size:11.5px;margin-top:3px}
 .new{position:absolute;top:7px;right:7px;background:var(--gold);color:#1d1704;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px}
-.cnt{color:var(--mu);font-size:13px;margin-bottom:10px}
+.cnt{color:var(--mu);font-size:13px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.cnt select{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:600}
+.tb{display:inline-block;min-width:18px;padding:1px 5px;border-radius:5px;font-size:10.5px;font-weight:800;color:#120f05;margin-right:4px}
+.tS{background:#ff7a59}.tA{background:#f2bd4b}.tB{background:#7fd28f}.tC{background:#7fb1e8}.tD{background:#a9a9b8}
+.hst{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.hst div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center}.hst b{display:block;font-size:15px}.hst small{color:var(--mu);font-size:10.5px}
+
 </style>
 <div class="ph"><h1 data-i="hT">Tüm Heroes</h1><p data-i="hP">Bir hero seç: build, amblem, savaş büyüsü ve ona karşı ne alınacağını gör.</p></div>
 <input id="q" class="inp" autocomplete="off">
 <div class="bar" id="rolechips"></div>
-<div class="cnt" id="cnt"></div>
+<div class="cnt"><span id="cnt"></span><select id="hsort"><option value="az" data-i="sAZ">A–Z</option><option value="tier" data-i="sTier">En güçlü (tier)</option><option value="wr" data-i="sWr">En yüksek kazanma oranı</option><option value="ban" data-i="sBan">En çok yasaklanan</option><option value="pick" data-i="sPick">En çok seçilen</option></select></div>
 <div class="grid" id="grid"></div>
 <p class="note" data-i="artNote"></p>
 </section>
@@ -491,8 +496,8 @@ section{display:none}section.on{display:block}
 <script>
 /* ================= DİL ================= */
 const UI={
-tr:{logo:"Rehberi",tH:"Kahramanlar",tC:"Karşı Ekipman",tI:"Ekipmanlar",tS:"Savaş Büyüleri",tE:"Amblemler",tR:"Hata Bildir",hT:"Tüm Kahramanlar",hP:"Bir kahraman seç: build, amblem, savaş büyüsü ve ona karşı ne alınacağını gör.",search:"Kahraman ara…",isearch:"Ekipman ara…",all:"Hepsi",heroes:"kahraman",soon:"YAKINDA",dmg:"Hasar",build:"Ekipman sırası",alt:"Duruma göre değiştir",emb:"Amblem",spell:"Savaş büyüsü",vs:"Bu kahramana karşı ne alınır?",tap:"Bir ekipmana dokun, ne işe yaradığını gör.",when:"Ne zaman",roam:"Dolaşım yapıyorsan botunu 250 altına Hareket Kutsaması ile kutsa: Gizle (hareketlilik artışı), Cesaretlendir (takım güçlendirme), İyilik (ek iyileştirme) veya Dehşet Darbesi (tekli hedef hasarı).",soonNote:"Bu kahraman 16 Aralık 2026'da çıkıyor; build tahmindir.",artNote:"Ekipman adları oyunun Türkçe sürümündeki adlardır; İngilizce adları yanında küçük yazar. Kahraman ve ekipman görselleri oyunun resmi çizimleri değil, bu site için çizilmiş özgün ikonlardır. Build'ler rol ve hasar türüne göre hazırlanmıştır; yama değişince oyun içi öneriyle karşılaştır.",cT:"Rakibe Göre Ekipman",cP:"Rakip takımda ne çoksa onu seç, sana uygun ekipmanları gösterelim.",c1:"Senin rolün",c2:"Rakipte ne çok? (birden fazla seçebilirsin)",pick:"Rolünü ve rakipte neyin çok olduğunu seç.",iT:"Ekipmanlar",iP:"Her ekipman ne işe yarar, ne zaman alınır.",sT:"Savaş Büyüleri",sP:"Maç başında seçilen 12 büyü ve kimin kullanması gerektiği.",eT:"Amblemler",eP:"7 amblem, temel bonusları ve öne çıkan yetenekleri. Her maçta 3 yetenek seçilir (1., 2. ve 3. kademe).",tier:"Kademe",bestFor:"Kimler için",cd:"Bekleme",orig:"Oyundaki adı",phys:"Fiziksel",mag:"Büyü",mix:"Karışık",rT:"Hata / Eksik Bildir",rP:"Yanlış bir bilgi, eksik bir kahraman veya ekipman mı gördün? Buradan yaz, düzeltelim.",rType:"Ne tür bir sorun?",rt1:"Yanlış bilgi",rt2:"Eksik kahraman / ekipman",rt3:"Çeviri hatası",rt4:"Öneri",rt5:"Diğer",rHero:"Hangi kahraman veya ekipman? (isteğe bağlı)",rMsg:"Açıklama",rMsgPh:"Ne yanlış, doğrusu ne olmalı?",rSend:"Gönder",rOk:"Teşekkürler! Bildirimin alındı.",rErr:"Gönderilemedi. Biraz sonra tekrar dene.",rNo:"Bildirim gönderebilmek için siteye giriş yapmış ve yetkili olman gerekiyor.",rShort:"Lütfen en az birkaç kelime yaz.",rAdm:"Gelen bildirimler (sadece sen görürsün)",rNone:"Henüz bildirim yok.",rLoad:"Yükleniyor…",total:"Toplam"},
-en:{logo:"Guide",tH:"Heroes",tC:"Counter",tI:"Items",tS:"Battle Spells",tE:"Emblems",tR:"Report",hT:"All Heroes",hP:"Pick a hero to see the build, emblem, battle spell and what to buy against it.",search:"Search hero…",isearch:"Search item…",all:"All",heroes:"heroes",soon:"SOON",dmg:"Damage",build:"Item order",alt:"Situational swaps",emb:"Emblem",spell:"Battle spell",vs:"What to buy against this hero?",tap:"Tap an item to see what it does.",when:"When",roam:"If you roam, bless your boots for 250 gold: Conceal (mobility), Encourage (team buff), Favor (extra healing) or Dire Hit (single-target damage).",soonNote:"This hero releases on 16 Dec 2026; the build is an estimate.",artNote:"Hero and item pictures are original icons drawn for this site, not the game's official art. Builds are based on role and damage type; compare with the in-game suggestion after patches.",cT:"Items by Enemy",cP:"Pick what the enemy team has a lot of and we'll show items for you.",c1:"Your role",c2:"What does the enemy have a lot of? (pick several)",pick:"Pick your role and what the enemy has a lot of.",iT:"Item Glossary",iP:"What each item does and when to buy it.",sT:"Battle Spells",sP:"The 12 spells picked before the match and who should use them.",eT:"Emblems",eP:"7 emblems, their base bonuses and key talents. You pick 3 talents each match (tier 1, 2 and 3).",tier:"Tier",bestFor:"Best for",cd:"Cooldown",orig:"In-game name",phys:"Physical",mag:"Magic",mix:"Mixed",rT:"Report a Mistake",rP:"Spotted wrong info or a missing hero or item? Tell us here and we will fix it.",rType:"What kind of issue?",rt1:"Wrong info",rt2:"Missing hero / item",rt3:"Translation error",rt4:"Suggestion",rt5:"Other",rHero:"Which hero or item? (optional)",rMsg:"Description",rMsgPh:"What is wrong, and what should it be?",rSend:"Send",rOk:"Thanks! Your report was received.",rErr:"Could not send. Try again in a moment.",rNo:"You need to be signed in with access to send a report.",rShort:"Please write at least a few words.",rAdm:"Incoming reports (only you see this)",rNone:"No reports yet.",rLoad:"Loading…",total:"Total"}
+tr:{sAZ:"A–Z",sTier:"En güçlü (tier)",sWr:"En yüksek kazanma oranı",sBan:"En çok yasaklanan",sPick:"En çok seçilen",stW:"Kazanma",stP:"Seçilme",stB:"Yasaklanma",stT:"Tier",stD:"Zorluk",stNote:"Derecelik maç istatistiği, kaynak: mlbbhub.com (Aralık 2026). Tier, kazanma oranı ve popülerliğe göre kabaca güç sırasıdır; iyi oynanan her kahraman kazanabilir.",dE:"Kolay",dM:"Orta",dH:"Zor",tH:"Kahramanlar",tC:"Karşı Ekipman",tI:"Ekipmanlar",tS:"Savaş Büyüleri",tE:"Amblemler",tR:"Hata Bildir",hT:"Tüm Kahramanlar",hP:"Bir kahraman seç: build, amblem, savaş büyüsü ve ona karşı ne alınacağını gör.",search:"Kahraman ara…",isearch:"Ekipman ara…",all:"Hepsi",heroes:"kahraman",soon:"YAKINDA",dmg:"Hasar",build:"Ekipman sırası",alt:"Duruma göre değiştir",emb:"Amblem",spell:"Savaş büyüsü",vs:"Bu kahramana karşı ne alınır?",tap:"Bir ekipmana dokun, ne işe yaradığını gör.",when:"Ne zaman",roam:"Dolaşım yapıyorsan botunu 250 altına Hareket Kutsaması ile kutsa: Gizle (hareketlilik artışı), Cesaretlendir (takım güçlendirme), İyilik (ek iyileştirme) veya Dehşet Darbesi (tekli hedef hasarı).",soonNote:"Bu kahraman 16 Aralık 2026'da çıkıyor; build tahmindir.",artNote:"Ekipman adları oyunun Türkçe sürümündeki adlardır; İngilizce adları yanında küçük yazar. Kahraman ve ekipman görselleri oyunun resmi çizimleri değil, bu site için çizilmiş özgün ikonlardır. Build'ler rol ve hasar türüne göre hazırlanmıştır; yama değişince oyun içi öneriyle karşılaştır.",cT:"Rakibe Göre Ekipman",cP:"Rakip takımda ne çoksa onu seç, sana uygun ekipmanları gösterelim.",c1:"Senin rolün",c2:"Rakipte ne çok? (birden fazla seçebilirsin)",pick:"Rolünü ve rakipte neyin çok olduğunu seç.",iT:"Ekipmanlar",iP:"Her ekipman ne işe yarar, ne zaman alınır.",sT:"Savaş Büyüleri",sP:"Maç başında seçilen 12 büyü ve kimin kullanması gerektiği.",eT:"Amblemler",eP:"7 amblem, temel bonusları ve öne çıkan yetenekleri. Her maçta 3 yetenek seçilir (1., 2. ve 3. kademe).",tier:"Kademe",bestFor:"Kimler için",cd:"Bekleme",orig:"Oyundaki adı",phys:"Fiziksel",mag:"Büyü",mix:"Karışık",rT:"Hata / Eksik Bildir",rP:"Yanlış bir bilgi, eksik bir kahraman veya ekipman mı gördün? Buradan yaz, düzeltelim.",rType:"Ne tür bir sorun?",rt1:"Yanlış bilgi",rt2:"Eksik kahraman / ekipman",rt3:"Çeviri hatası",rt4:"Öneri",rt5:"Diğer",rHero:"Hangi kahraman veya ekipman? (isteğe bağlı)",rMsg:"Açıklama",rMsgPh:"Ne yanlış, doğrusu ne olmalı?",rSend:"Gönder",rOk:"Teşekkürler! Bildirimin alındı.",rErr:"Gönderilemedi. Biraz sonra tekrar dene.",rNo:"Bildirim gönderebilmek için siteye giriş yapmış ve yetkili olman gerekiyor.",rShort:"Lütfen en az birkaç kelime yaz.",rAdm:"Gelen bildirimler (sadece sen görürsün)",rNone:"Henüz bildirim yok.",rLoad:"Yükleniyor…",total:"Toplam"},
+en:{sAZ:"A–Z",sTier:"Strongest (tier)",sWr:"Highest win rate",sBan:"Most banned",sPick:"Most picked",stW:"Win",stP:"Pick",stB:"Ban",stT:"Tier",stD:"Difficulty",stNote:"Ranked match stats, source: mlbbhub.com (Dec 2026). Tier is a rough power ranking from win rate and popularity; any hero played well can win.",dE:"Easy",dM:"Medium",dH:"Hard",tH:"Heroes",tC:"Counter",tI:"Items",tS:"Battle Spells",tE:"Emblems",tR:"Report",hT:"All Heroes",hP:"Pick a hero to see the build, emblem, battle spell and what to buy against it.",search:"Search hero…",isearch:"Search item…",all:"All",heroes:"heroes",soon:"SOON",dmg:"Damage",build:"Item order",alt:"Situational swaps",emb:"Emblem",spell:"Battle spell",vs:"What to buy against this hero?",tap:"Tap an item to see what it does.",when:"When",roam:"If you roam, bless your boots for 250 gold: Conceal (mobility), Encourage (team buff), Favor (extra healing) or Dire Hit (single-target damage).",soonNote:"This hero releases on 16 Dec 2026; the build is an estimate.",artNote:"Hero and item pictures are original icons drawn for this site, not the game's official art. Builds are based on role and damage type; compare with the in-game suggestion after patches.",cT:"Items by Enemy",cP:"Pick what the enemy team has a lot of and we'll show items for you.",c1:"Your role",c2:"What does the enemy have a lot of? (pick several)",pick:"Pick your role and what the enemy has a lot of.",iT:"Item Glossary",iP:"What each item does and when to buy it.",sT:"Battle Spells",sP:"The 12 spells picked before the match and who should use them.",eT:"Emblems",eP:"7 emblems, their base bonuses and key talents. You pick 3 talents each match (tier 1, 2 and 3).",tier:"Tier",bestFor:"Best for",cd:"Cooldown",orig:"In-game name",phys:"Physical",mag:"Magic",mix:"Mixed",rT:"Report a Mistake",rP:"Spotted wrong info or a missing hero or item? Tell us here and we will fix it.",rType:"What kind of issue?",rt1:"Wrong info",rt2:"Missing hero / item",rt3:"Translation error",rt4:"Suggestion",rt5:"Other",rHero:"Which hero or item? (optional)",rMsg:"Description",rMsgPh:"What is wrong, and what should it be?",rSend:"Send",rOk:"Thanks! Your report was received.",rErr:"Could not send. Try again in a moment.",rNo:"You need to be signed in with access to send a report.",rShort:"Please write at least a few words.",rAdm:"Incoming reports (only you see this)",rNone:"No reports yet.",rLoad:"Loading…",total:"Total"}
 };
 let L="";try{L=localStorage.getItem("mlbbLang")||""}catch(e){}
 const T=k=>UI[L==="en"?"en":"tr"][k]||k;
@@ -551,7 +556,7 @@ const CAT={atk:["Fiziksel Saldırı","Physical Attack","#e58a52"],mag:["Büyü S
 function tile(g,c,cls="ic",size=56){
  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 56 56" aria-hidden="true" style="color:#eceefa"><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="#161c33" stroke="${c}" stroke-width="2"/><rect x="5" y="5" width="46" height="46" rx="10" fill="none" stroke="${c}" stroke-opacity=".25"/><g transform="translate(14 14) scale(1.17)">${svgG(g)}</g></svg>`;
 }
-const iicon=(n,s)=>{const it=IT[n];return tile(it?G[it[1]]:G.star,it?CAT[it[0]][2]:"#777","ic",s)};
+const iicon=(n,s)=>{const it=IT[n];return `<span data-tip="${esc(iname(n))}" style="display:inline-flex">${tile(it?G[it[1]]:G.star,it?CAT[it[0]][2]:"#777","ic",s)}</span>`};
 
 /* ================= HEROES ================= */
 /* ad|roller|hasar|etiket|profil|yeni */
@@ -655,7 +660,7 @@ Natalia|a|p|burst|asP
 Natan|xm|m|aspd|mkMag
 Nolan|a|p|burst|asP
 Novaria|m|m|burst|mage
-Obsidia|xm|m|burst|mkMag
+Obsidia|xm|p|burst|mkMag
 Odette|m|m|cc,burst|mage
 Paquito|f|p|burst|fig
 Pharsa|m|m|burst|mage
@@ -1038,6 +1043,142 @@ $$("#bnav button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="more"){drawSheet(
 $("#msheet").onclick=e=>{if(e.target.id==="msheet")$("#msheet").classList.remove("on")};
 
 /* ================= HEROES ================= */
+/* Derecelik istatistik: kazanma%,seçilme%,yasak%,tier,zorluk — kaynak mlbbhub.com, Aralık 2026 */
+const STAT={};`Aamon|49.08|0.84|3.47|B|M
+Akai|50.46|0.33|1.05|B|E
+Aldous|53.19|0.58|0.81|A|H
+Alice|49.94|0.71|12.88|B|M
+Alpha|48.69|1.21|0.75|B|E
+Alucard|49.36|0.42|0.28|C|E
+Angela|49.69|1.76|13.66|B|M
+Argus|57.17|0.59|1.21|S|M
+Arlott|47.45|0.55|1.11|C|H
+Atlas|50.21|0.74|6.41|B|M
+Aulus|53.14|0.41|6.15|A|E
+Aurora|48.67|0.73|0.44|C|E
+Badang|49.99|1.37|4.39|B|E
+Balmond|46.4|0.6|0.4|D|E
+Bane|51.82|0.44|0.34|B|M
+Barats|51.93|0.52|1.93|A|M
+Baxia|45.81|0.05|0.1|D|E
+Beatrix|50.04|0.69|0.47|B|H
+Belerick|52.08|1.56|56.15|A|E
+Benedetta|51.82|0.42|0.45|B|H
+Brody|50.19|0.8|1.24|B|M
+Bruno|54.67|0.78|0.72|S|M
+Carmilla|52.75|1.26|24.36|A|E
+Cecilion|50.55|0.69|0.21|B|M
+Chang'e|48.06|0.55|0.3|C|M
+Chip|48.02|0.05|0.24|C|M
+Chou|44.76|1.06|3.1|D|M
+Cici|48.66|0.58|1.23|C|E
+Claude|48.07|0.76|0.23|C|M
+Clint|49.85|0.73|0.67|B|M
+Cyclops|51.7|0.8|0.81|A|M
+Diggie|55.08|0.21|4.59|S|E
+Dyrroth|49.6|1.62|1.77|B|M
+Edith|52.84|0.24|0.11|A|M
+Esmeralda|47.16|0.8|2.25|C|H
+Estes|52.69|0.58|48.18|A|E
+Eudora|50.52|1.68|37.21|A|E
+Fanny|42.82|0.66|2.09|D|H
+Faramis|50.4|0.09|0.35|B|M
+Floryn|54.15|1.01|15.4|S|E
+Franco|43.49|1.11|3.48|D|E
+Fredrinn|51.86|0.49|1.75|A|M
+Freya|51.62|1.28|14.32|A|M
+Gatotkaca|45.56|0.54|0.32|D|M
+Gloo|51.83|0.65|35.1|A|M
+Gord|52.2|0.56|0.58|A|E
+Granger|43.09|1.38|1.95|D|E
+Grock|46.86|0.35|0.76|D|M
+Guinevere|51.19|0.96|1.88|B|M
+Gusion|48.64|1.25|3.19|B|H
+Hanabi|53.02|2.45|4.15|A|E
+Hanzo|49.86|0.36|4.14|B|M
+Harith|47.88|0.18|0.07|C|M
+Harley|48.19|0.79|2.78|C|M
+Hayabusa|47.86|0.76|1.46|C|M
+Helcurt|47.75|0.64|4.85|C|M
+Hilda|51.23|0.58|16.2|A|E
+Hirara|50.17|0.62|67.17|B|M
+Hylos|48.71|0.26|0.22|C|M
+Irithel|53.18|0.46|0.29|A|E
+Ixia|50.1|0.84|1|B|E
+Jawhead|47.95|0.36|0.39|C|M
+Johnson|49.93|0.75|2.08|B|M
+Joy|50.23|0.25|0.48|B|H
+Julian|49.68|0.7|0.81|B|M
+Kadita|50.76|0.79|2.67|B|M
+Kagura|50.81|0.77|1.49|B|H
+Kaja|49.75|0.62|18.45|B|M
+Kalea|51.78|0.65|9.03|A|M
+Karina|49.66|1.01|9.22|B|M
+Karrie|49.52|0.61|0.95|B|M
+Khaleed|50.55|0.12|0.09|B|M
+Khufra|55.3|0.41|3.25|S|M
+Kimmy|47.75|0.71|0.59|C|M
+Lancelot|42.59|0.47|0.44|D|M
+Lapu-Lapu|47.6|0.35|0.28|C|M
+Layla|49.3|1.47|1.59|B|E
+Leomord|50.18|0.23|0.59|B|E
+Lesley|48.39|2.14|10.97|B|M
+Ling|52.07|0.72|0.72|A|M
+Lolita|53.96|0.08|0.21|A|M
+Lukas|50.86|0.61|13.69|A|E
+Lunox|51.97|0.62|1.74|A|H
+Luo Yi|46.72|0.14|0.07|D|H
+Lylia|48.61|0.55|0.45|C|M
+Marcel|56.91|0.26|45.58|S|E
+Martis|47.28|0.56|0.43|C|M
+Masha|58.85|0.44|39.41|S|E
+Mathilda|45.13|0.21|0.53|D|H
+Melissa|50.85|0.41|0.91|B|M
+Minotaur|54.12|0.97|9.68|S|E
+Minsitthar|52.67|0.6|3.21|A|E
+Miya|49.58|2.08|3.66|B|E
+Moskov|50.1|0.92|0.28|B|M
+Nana|47.14|1.49|3.36|C|E
+Natalia|51.18|0.31|2.34|B|H
+Natan|51.14|0.32|0.13|B|E
+Nolan|50.21|1.75|37.97|B|M
+Novaria|48.58|1.2|3.87|B|H
+Obsidia|52.85|1.93|57.45|A|E
+Odette|50.07|0.54|0.26|B|E
+Paquito|49.93|1.11|8.94|B|H
+Pharsa|47.13|0.28|0.18|D|M
+Phoveus|48.54|0.27|1.09|C|M
+Popol and Kupa|51.85|0.35|0.52|B|M
+Rafaela|53.78|0.69|8.04|S|M
+Roger|48.17|0.23|0.09|C|M
+Ruby|49.28|0.32|0.37|C|M
+Saber|51.63|1.09|28.41|A|E
+Selena|48.64|1.13|3.3|B|H
+Silvanna|51.75|1.03|2.53|A|E
+Sora|49.4|0.7|5.02|B|M
+Sun|53.72|1.66|54.57|S|M
+Suyou|49.07|1.91|3.69|B|M
+Terizla|50.56|0.33|0.18|B|E
+Thamuz|48.75|0.84|1.7|C|M
+Tigreal|45.64|2.03|8.58|C|E
+Uranus|49.69|0.27|0.31|C|E
+Valentina|43.99|0.12|0.09|D|H
+Vale|50.36|0.49|0.21|B|E
+Valir|53.67|1.34|6.34|S|E
+Vexana|49.24|1.35|1.1|B|E
+Wanwan|47.15|0.15|0.15|D|H
+X.Borg|49.68|0.54|1.98|B|M
+Xavier|52.15|1.69|1.86|A|M
+Yi Sun-shin|48.49|0.93|1.72|C|M
+Yin|49.77|0.55|1.84|B|M
+Yu Zhong|48.85|0.67|0.76|C|H
+Yve|51.1|0.05|0.04|B|M
+Zetian|50.66|1.56|4.8|B|E
+Zhask|52.64|0.33|0.44|A|H
+Zhuxin|49.53|0.18|0.36|C|M
+Zilong|46.25|0.73|0.54|D|E`.split("\n").forEach(l=>{const a=l.split("|");STAT[a[0]]={w:+a[1],p:+a[2],b:+a[3],t:a[4],d:a[5]}});
+const TORD={S:0,A:1,B:2,C:3,D:4};
+const tbadge=n=>STAT[n]?`<span class="tb t${STAT[n].t}">${STAT[n].t}</span>`:"";
 let roleF="";
 function drawChips(){
  const all=[["",T("all"),""],["*",T("fav"),G.star],...Object.keys(ROLES).map(k=>[k,RN(k),ROLEICON[k]])];
@@ -1046,12 +1187,17 @@ function drawChips(){
 }
 function drawGrid(){
  const q=$("#q").value.trim().toLowerCase();
- const list=H.filter(h=>(!roleF||(roleF==="*"?FAV.has(h.n):h.r.includes(roleF)))&&(!q||h.n.toLowerCase().includes(q)));
+ let list=H.filter(h=>(!roleF||(roleF==="*"?FAV.has(h.n):h.r.includes(roleF)))&&(!q||h.n.toLowerCase().includes(q)));
+ const so=$("#hsort").value,S0={w:0,p:0,b:0,t:"Z"},st=n=>STAT[n]||S0;
+ if(so==="tier")list=[...list].sort((a,b)=>((TORD[st(a.n).t]??9)-(TORD[st(b.n).t]??9))||st(b.n).w-st(a.n).w);
+ else if(so==="wr")list=[...list].sort((a,b)=>st(b.n).w-st(a.n).w);
+ else if(so==="ban")list=[...list].sort((a,b)=>st(b.n).b-st(a.n).b);
+ else if(so==="pick")list=[...list].sort((a,b)=>st(b.n).p-st(a.n).p);
  $("#cnt").textContent=list.length+" "+T("heroes");
- $("#grid").innerHTML=(roleF==="*"&&!list.length?`<div class="empty" style="grid-column:1/-1">${L==="en"?"No favorites yet. Tap the star on a hero card.":"Henüz favori yok. Kahraman kartındaki yıldıza dokun."}</div>`:"")+list.map(h=>`<div class="h" data-n="${esc(h.n)}"><button class="fv" data-f="${esc(h.n)}" aria-label="★">${starSvg(FAV.has(h.n))}</button>${h.nw?`<span class="new">${T("soon")}</span>`:""}${avatar(h)}<div class="n">${h.n}</div><div class="r">${h.r.map(RN).join(" · ")}</div></div>`).join("");
+ $("#grid").innerHTML=(roleF==="*"&&!list.length?`<div class="empty" style="grid-column:1/-1">${L==="en"?"No favorites yet. Tap the star on a hero card.":"Henüz favori yok. Kahraman kartındaki yıldıza dokun."}</div>`:"")+list.map(h=>`<div class="h" data-n="${esc(h.n)}"><button class="fv" data-f="${esc(h.n)}" aria-label="★">${starSvg(FAV.has(h.n))}</button>${h.nw?`<span class="new">${T("soon")}</span>`:""}${avatar(h)}<div class="n">${h.n}</div><div class="r">${tbadge(h.n)}${h.r.map(RN).join(" · ")}</div></div>`).join("");
  $$("#grid .h").forEach(c=>c.onclick=e=>{const f=e.target.closest(".fv");if(f){e.stopPropagation();toggleFav(f.dataset.f);return}openHero(c.dataset.n)});
 }
-$("#q").oninput=drawGrid;
+$("#q").oninput=drawGrid;$("#hsort").onchange=drawGrid;
 
 const price=n=>META[n]?META[n][1]:0;
 const gtag=n=>META[n]&&L!=="en"?META[n][0]:"";
@@ -1079,6 +1225,7 @@ function openHero(name){
  const thr=threatsOf(h);
  $("#mb").innerHTML=`
  <div class="hero-top">${avatar(h,88)}<div><h2>${h.n}</h2><div class="meta">${h.r.map(RN).join(" · ")} &nbsp;|&nbsp; ${T("dmg")}: ${dmgName(h.d)}</div>${h.nw?`<div class="meta" style="color:var(--gold)">${T("soonNote")}</div>`:""}<button class="fvb" id="mfav">${starSvg(FAV.has(h.n))}${FAV.has(h.n)?(L==="en"?"In favorites":"Favorilerde"):(L==="en"?"Add to favorites":"Favorilere ekle")}</button> <button class="fvb" id="mcmp">⚖️ ${T("tK")}</button></div></div>
+ ${STAT[h.n]?`<div class="hst"><div><b>%${STAT[h.n].w.toFixed(1)}</b><small>${T("stW")}</small></div><div><b>%${STAT[h.n].p.toFixed(1)}</b><small>${T("stP")}</small></div><div><b>%${STAT[h.n].b.toFixed(1)}</b><small>${T("stB")}</small></div><div><b>${tbadge(h.n)}</b><small>${T("stD")}: ${T("d"+STAT[h.n].d)}</small></div></div><p class="meta" style="margin-top:6px;font-size:11.5px">${T("stNote")}</p>`:""}
  <div class="bd">
   <div class="sec"><h4>${T("build")} <span class="tot">${T("total")}: 💰 ${p.b.reduce((a,n)=>a+price(n),0).toLocaleString("tr-TR")}</span></h4><div class="build">${p.b.map((n,i)=>bslot(n,i+1)).join("")}</div><div id="tip"></div><p class="meta">${T("tap")}</p></div>
   <div class="sec"><h4>${T("alt")}</h4><div class="alt">${p.a.map(n=>bslot(n)).join("")}</div>${p.roam?`<p class="meta" style="margin-top:10px">${T("roam")}</p>`:""}</div>
