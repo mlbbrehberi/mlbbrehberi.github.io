@@ -2,7 +2,7 @@
 
 Türkçe/İngilizce Mobile Legends: Bang Bang rehberi: kahraman build'leri, karşı ekipman, draft asistanı, build simülatörü, "hangi kahraman bana göre" testi, kahraman karşılaştırma ve yeni başlayan rehberi.
 
-Siteyi aç: https://furkan3550.github.io/mlbb-rehberi/
+Siteyi aç: https://mlbbrehberi.github.io/
 
 Telefona uygulama olarak yüklenebilir (PWA): Android'de "Uygulamayı yükle" düğmesi, iPhone'da Safari → Paylaş → Ana Ekrana Ekle.
 
