@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d1a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MLBB Rehberi">
+<meta name="description" content="Mobile Legends kahraman build'leri, karşı ekipman, draft asistanı, build simülatörü ve yeni başlayan rehberi. Türkçe, ücretsiz, resmi olmayan hayran sitesi.">
+<title>MLBB Rehberi – Heroes, Itemlar ve Counter Analizi</title>
+<meta name="claude:search" content="Mobile Legends: Bang Bang için Türkçe ve İngilizce hero rehberi. Tüm heroes role göre listelenir; her hero sayfasında sıralı 6 item build'i, amblem ve yetenekleri, savaş büyüsü ve ona karşı alınacak itemlar çizgi ikonlarla gösterilir. Basit counter aracı rakipte çok tank, büyücü veya suikastçı varsa ne alınacağını söyler; item, savaş büyüsü ve amblem sözlükleri vardır. Draft asistanı, build simülatörü, "hangi kahraman bana göre" testi, kahraman karşılaştırma, favoriler ve yeni başlayan rehberi de vardır. Girişte dil soran koyu temalı oyun wiki'si.">
+<style>
+:root{--bg:#0a0d1a;--card:#121729;--card2:#1a2038;--line:#262d52;--tx:#eceefa;--mu:#959cc4;--gold:#f2bd4b;--acc:#6f7dff;--r:16px}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:rgba(10,13,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:1100px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+
+.logo{font-weight:800;font-size:20px;letter-spacing:.3px;white-space:nowrap}
+.logo b{color:var(--gold)}
+nav{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;min-width:0}
+nav::-webkit-scrollbar{display:none}
+@media(max-width:700px){.topin{flex-wrap:wrap}nav{order:3;flex:1 1 100%}.lang{margin-left:auto}}
+nav button{white-space:nowrap;flex:0 0 auto}
+nav button{background:none;border:0;color:var(--mu);padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px}
+nav button:hover{color:var(--tx)}
+nav button.on{background:var(--card2);color:var(--tx)}
+.inst{background:var(--gold);color:#1d1704;border:0;border-radius:999px;padding:6px 12px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap}
+.lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{background:none;border:0;color:var(--mu);padding:5px 11px;border-radius:999px;cursor:pointer;font-weight:700;font-size:12px}
+.lang button.on{background:var(--gold);color:#1d1704}
+main{max-width:1100px;margin:0 auto;padding:22px 18px 70px}
+section{display:none}section.on{display:block}
+.ph{margin-bottom:16px}
+.ph h1{font-size:clamp(22px,4vw,30px)}
+.ph p{color:var(--mu);margin-top:2px}
+.note{color:var(--mu);font-size:12.5px;margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.chip{background:var(--card);border:1px solid var(--line);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--acc)}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.chip svg{width:16px;height:16px}
+.inp{width:100%;background:var(--card);border:1px solid var(--line);color:var(--tx);padding:11px 16px;border-radius:12px;font-size:15px;margin-bottom:12px}
+.ic{display:block}
+</style>
+<div class="top"><div class="topin">
+  <div class="logo">⚔️ MLBB <b data-i="logo">Rehberi</b></div>
+  <nav id="tabs">
+    <button data-t="heroes" class="on" data-i="tH">Kahramanlar</button>
+    <button data-t="draft" data-i="tD">Draft</button>
+    <button data-t="sim" data-i="tB">Build</button>
+    <button data-t="quiz" data-i="tQ">Bana Göre</button>
+    <button data-t="compare" data-i="tK">Karşılaştır</button>
+    <button data-t="counter" data-i="tC">Karşı Ekipman</button>
+    <button data-t="items" data-i="tI">Ekipmanlar</button>
+    <button data-t="spells" data-i="tS">Savaş Büyüleri</button>
+    <button data-t="emblems" data-i="tE">Amblemler</button>
+    <button data-t="guide" data-i="tG">Rehber</button>
+    <button data-t="report" data-i="tR">Hata Bildir</button>
+  </nav>
+  <button class="inst" id="instBtn" hidden></button><div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div>
+</div></div>
+<main>
+
+<section id="heroes" class="on">
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.h{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 8px 12px;cursor:pointer;text-align:center;position:relative;transition:border-color .15s,transform .15s}
+.h:hover{border-color:var(--gold);transform:translateY(-2px)}
+.h .av{width:64px;height:64px;margin:0 auto 8px}
+.h .n{font-weight:700;font-size:14px;line-height:1.2}
+.h .r{color:var(--mu);font-size:11.5px;margin-top:3px}
+.new{position:absolute;top:7px;right:7px;background:var(--gold);color:#1d1704;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:6px}
+.cnt{color:var(--mu);font-size:13px;margin-bottom:10px}
+</style>
+<div class="ph"><h1 data-i="hT">Tüm Heroes</h1><p data-i="hP">Bir hero seç: build, amblem, savaş büyüsü ve ona karşı ne alınacağını gör.</p></div>
+<input id="q" class="inp" autocomplete="off">
+<div class="bar" id="rolechips"></div>
+<div class="cnt" id="cnt"></div>
+<div class="grid" id="grid"></div>
+<p class="note" data-i="artNote"></p>
+</section>
+
+<section id="counter">
+<style>
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.step h3{font-size:15px;margin-bottom:10px}
+.step h3 span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#1d1704;font-size:13px;margin-right:8px}
+.res{display:grid;gap:12px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.rc h4{font-size:15px;margin-bottom:2px}
+.rc>p{color:var(--mu);font-size:13px;margin-bottom:10px}
+.irow{display:flex;gap:10px;flex-wrap:wrap}
+.ii{width:96px;text-align:center;cursor:pointer}
+.ii .ic{margin:0 auto 5px}
+.ii b{font-size:12px;display:block;line-height:1.25}
+.ii small{display:block;color:var(--mu);font-size:10.5px}
+.empty{color:var(--mu);text-align:center;padding:26px;border:1px dashed var(--line);border-radius:var(--r)}
+</style>
+<div class="ph"><h1 data-i="cT">Rakibe Göre Item</h1><p data-i="cP">Rakip takımda ne çoksa onu seç, sana uygun itemları gösterelim.</p></div>
+<div class="step"><h3><span>1</span><b data-i="c1">Senin rolün</b></h3><div class="bar" id="myrole" style="margin:0"></div></div>
+<div class="step"><h3><span>2</span><b data-i="c2">Rakipte ne çok? (birden fazla seçebilirsin)</b></h3><div class="bar" id="threats" style="margin:0"></div></div>
+<div class="res" id="cres"></div>
+</section>
+
+<section id="items">
+<style>
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:14px;cursor:pointer}
+.it:hover{border-color:var(--acc)}
+.it b{display:block;font-size:15px}
+.it>svg{flex:0 0 56px;width:56px;height:56px}
+.it .en{color:var(--mu);font-size:11.5px}
+.it p{color:var(--mu);font-size:13px;margin-top:5px}
+.cat{display:inline-block;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-top:4px;border:1px solid}
+</style>
+<div class="ph"><h1 data-i="iT">Item Sözlüğü</h1><p data-i="iP">Her item ne işe yarar, ne zaman alınır.</p></div>
+<input id="q3" class="inp" autocomplete="off">
+<div class="bar" id="itchips"></div>
+<div class="ig" id="ig"></div>
+</section>
+
+<section id="spells">
+<div class="ph"><h1 data-i="sT">Savaş Büyüleri</h1><p data-i="sP">Maç başında seçilen 12 büyü ve kimin kullanması gerektiği.</p></div>
+<div class="ig" id="sg"></div>
+</section>
+
+<section id="emblems">
+<style>
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.em{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.em .hdr{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.em .hdr b{font-size:16px;display:block}
+.em .base{color:var(--mu);font-size:13px;margin-bottom:10px}
+.tl{display:grid;gap:6px}
+.tl div{background:var(--card2);border-radius:10px;padding:8px 10px;font-size:13px}
+.tl i{font-style:normal;font-size:11px;font-weight:800;color:var(--gold);margin-right:6px}
+.tl small{display:block;color:var(--mu)}
+.trow{display:flex;gap:10px;align-items:center}
+.trow>svg{flex:0 0 auto}
+.who{font-size:12.5px;color:var(--mu);margin-top:10px}
+</style>
+<div class="ph"><h1 data-i="eT">Amblemler</h1><p data-i="eP">7 amblem, temel bonusları ve öne çıkan yetenekleri. Her maçta 3 yetenek seçilir (1., 2. ve 3. kademe).</p></div>
+<div class="eg" id="eg"></div>
+</section>
+
+<section id="draft">
+<style>
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.team{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.team h3{font-size:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.team.me h3{color:#7ee0b0}.team.en h3{color:#ff8a9b}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.ds{background:var(--card2);border:1px dashed var(--line);border-radius:12px;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-size:11px;color:var(--mu);text-align:center;padding:4px;position:relative;min-width:0}
+.ds:hover{border-color:var(--gold)}
+.ds.f{border-style:solid;color:var(--tx)}
+.ds .av{width:46px;height:46px;margin-bottom:3px}
+.ds .rm{position:absolute;top:2px;right:5px;color:var(--mu);font-size:14px}
+.ds .ln{font-size:9.5px;color:var(--mu)}
+.plus{font-size:24px;line-height:1;color:var(--line)}
+.clr{background:none;border:1px solid var(--line);color:var(--mu);border-radius:8px;padding:3px 9px;font-size:12px;cursor:pointer}
+.box2{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.box2 h3{font-size:15px;margin-bottom:10px}
+.warns{display:grid;gap:7px}
+.wn{background:var(--card2);border-radius:10px;padding:9px 12px;font-size:13.5px;display:flex;gap:9px;align-items:flex-start}
+.wn b{flex:0 0 auto}
+.lanes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.lane{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mu)}
+.lane.ok{border-color:#4fcf9a;color:#7ee0b0}
+.lane.no{border-color:#ff6b7d;color:#ff8a9b}
+.sug{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.sg{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px;cursor:pointer;align-items:flex-start}
+.sg:hover{border-color:var(--gold)}
+.sg .av{width:48px;height:48px;flex:0 0 48px}
+.sg b{display:block;font-size:14px}
+.sg small{display:block;color:var(--mu);font-size:11.5px;line-height:1.35}
+.sg .add{margin-left:auto;background:var(--gold);color:#1d1704;border:0;border-radius:8px;font-weight:800;padding:3px 8px;font-size:12px;cursor:pointer;flex:0 0 auto}
+@media(max-width:700px){.teams{grid-template-columns:1fr}}
+</style>
+<div class="ph"><h1 data-i="dT"></h1><p data-i="dP"></p></div>
+<div class="teams">
+ <div class="team me"><h3><span data-i="dMe"></span><button class="clr" id="dclrA" data-i="clear"></button></h3><div class="slots" id="dA"></div></div>
+ <div class="team en"><h3><span data-i="dEn"></span><button class="clr" id="dclrB" data-i="clear"></button></h3><div class="slots" id="dB"></div></div>
+</div>
+<div id="dres"></div>
+</section>
+
+<section id="sim">
+<style>
+.simtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.hbtn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px 8px 8px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.hbtn:hover{border-color:var(--gold)}
+.hbtn .av{width:44px;height:44px}
+.sslots{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.ss{background:var(--card2);border:1px dashed var(--line);border-radius:12px;min-height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;text-align:center;padding:6px 4px;position:relative;min-width:0}
+.ss:hover{border-color:var(--gold)}
+.ss.f{border-style:solid}
+.ss .ic{width:52px;height:52px;margin-bottom:4px}
+.ss b{font-size:11px;line-height:1.2}
+.ss .rm{position:absolute;top:3px;right:6px;color:var(--mu);font-size:14px}
+.ss .n{position:absolute;top:4px;left:7px;font-size:10px;font-weight:800;color:var(--gold)}
+.sum{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.big{font-size:22px;font-weight:800;color:var(--gold)}
+.btn{background:var(--gold);color:#1d1704;border:0;padding:10px 16px;border-radius:12px;font-weight:800;cursor:pointer}
+.btn2{background:var(--card2);color:var(--tx);border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+@media(max-width:600px){.sslots{grid-template-columns:repeat(3,1fr)}}
+</style>
+<div class="ph"><h1 data-i="bT"></h1><p data-i="bP"></p></div>
+<div class="simtop"><div class="hbtn" id="simHero"></div><button class="btn2" id="simLoad" data-i="bLoad"></button><button class="btn2" id="simClear" data-i="clear"></button></div>
+<div class="sslots" id="sslots"></div>
+<div class="sum"><div><div class="meta" data-i="total"></div><div class="big" id="simTotal">0</div></div><button class="btn" id="simCopy" data-i="bCopy"></button><span id="simMsg" class="meta"></span></div>
+<div class="box2"><h3 data-i="bCheck"></h3><div class="warns" id="simWarn"></div></div>
+</section>
+
+<section id="quiz">
+<style>
+.qz{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;max-width:720px}
+.qbar{height:6px;background:var(--card2);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.qbar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.qn{color:var(--mu);font-size:13px}
+.qq{font-size:20px;font-weight:800;margin:4px 0 16px}
+.qo{display:grid;gap:8px}
+.qo button{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 16px;text-align:left;cursor:pointer;font-size:15px}
+.qo button:hover{border-color:var(--gold);transform:translateX(3px)}
+.qr h2{font-size:24px;margin-bottom:4px}
+.qr .rolebig{font-size:15px;color:var(--gold);font-weight:800;margin-bottom:8px}
+.qhs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.qh{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 8px;text-align:center;cursor:pointer}
+.qh:hover{border-color:var(--gold)}
+.qh .av{width:70px;height:70px;margin:0 auto 6px;display:block}
+.qh small{display:block;color:var(--mu);font-size:12px}
+@media(max-width:520px){.qhs{grid-template-columns:1fr}}
+</style>
+<div class="ph"><h1 data-i="qT"></h1><p data-i="qP"></p></div>
+<div class="qz" id="qz"></div>
+</section>
+
+<section id="compare">
+<style>
+.cmpsel{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:12px}
+.vsb{font-weight:900;color:var(--gold);font-size:20px}
+.cmpsel .hbtn{justify-content:center}
+.ct{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cr{display:grid;grid-template-columns:130px 1fr 1fr;border-bottom:1px solid var(--line)}
+.cr:last-child{border-bottom:0}
+.cr>div{padding:11px 12px;font-size:13.5px;min-width:0}
+.cr>div:first-child{color:var(--mu);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px;background:var(--card2)}
+.icr{display:flex;gap:4px;flex-wrap:wrap}
+.icr .ic{width:34px;height:34px}
+@media(max-width:600px){.cr{grid-template-columns:86px 1fr 1fr}.cr>div{padding:9px 7px;font-size:12.5px}.icr .ic{width:28px;height:28px}}
+</style>
+<div class="ph"><h1 data-i="kT"></h1><p data-i="kP"></p></div>
+<div class="cmpsel"><div class="hbtn" id="cmpA"></div><div class="vsb">VS</div><div class="hbtn" id="cmpB"></div></div>
+<div id="cmpres"></div>
+</section>
+
+<section id="guide">
+<style>
+.gd{display:grid;gap:10px;max-width:820px}
+.gs{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.gs summary{padding:15px 18px;cursor:pointer;font-weight:800;font-size:16px;list-style:none;display:flex;gap:12px;align-items:center}
+.gs summary::-webkit-details-marker{display:none}
+.gs summary::after{content:"+";margin-left:auto;color:var(--gold);font-size:22px}
+.gs[open] summary::after{content:"–"}
+.gs .gb{padding:0 18px 16px;color:#d6d9ee;font-size:14.5px}
+.gs .gb p{margin-bottom:8px}
+.gs .gb ul{padding-left:20px;margin-bottom:8px}
+.gs .gb li{margin-bottom:5px}
+.gs .gb b{color:var(--tx)}
+.gnum{width:30px;height:30px;border-radius:50%;background:var(--card2);display:grid;place-items:center;color:var(--gold);font-size:14px;flex:0 0 30px}
+</style>
+<div class="ph"><h1 data-i="gT"></h1><p data-i="gP"></p></div>
+<div class="gd" id="gd"></div>
+</section>
+
+<section id="report">
+<style>
+.form{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:14px;max-width:640px}
+.form label{font-size:13px;font-weight:700;color:var(--mu);display:block;margin-bottom:6px}
+.form textarea,.form input{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--tx);padding:11px 13px;border-radius:10px;font:inherit}
+.form textarea{min-height:120px;resize:vertical}
+.send{background:var(--gold);color:#1d1704;border:0;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer;justify-self:start}
+.send:disabled{opacity:.5;cursor:default}
+.msg{font-size:14px;min-height:20px}
+.adm{margin-top:24px;max-width:760px;display:none}
+.adm h3{font-size:16px;margin-bottom:10px}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.rep .top2{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-bottom:4px}
+.rep .tg2{background:var(--card2);color:var(--gold);padding:1px 8px;border-radius:99px;font-weight:700}
+.rep p{white-space:pre-wrap;font-size:14px}
+</style>
+<div class="ph"><h1 data-i="rT">Hata / Eksik Bildir</h1><p data-i="rP"></p></div>
+<form class="form" id="rform">
+  <div><label data-i="rType"></label><div class="bar" id="rtypes" style="margin:0"></div></div>
+  <div><label for="rhero" data-i="rHero"></label><input id="rhero" name="konu" maxlength="80" list="rlist" autocomplete="off"><datalist id="rlist"></datalist></div>
+  <div><label for="rmsg" data-i="rMsg"></label><textarea id="rmsg" name="mesaj" maxlength="1500" required></textarea></div>
+  <button class="send" id="rsend" type="submit" data-i="rSend">Gönder</button>
+  <div class="msg" id="rres" role="status"></div>
+</form>
+<div id="gform" hidden></div>
+<div class="adm" id="adm"><h3 data-i="rAdm"></h3><div id="admlist"></div></div>
+</section>
+</main>
+<nav class="bnav" id="bnav">
+ <button data-t="heroes"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 6-4 10-8 11-4-1-8-5-8-11V5z"/></svg><span data-i="tH"></span></button>
+ <button data-t="draft"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg><span data-i="tD"></span></button>
+ <button data-t="sim"><svg viewBox="0 0 24 24"><path d="M14 3h7v7L10 21l-7-7z"/></svg><span data-i="tB"></span></button>
+ <button data-t="quiz"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></svg><span data-i="tQ"></span></button>
+ <button data-t="more" id="bmore"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span data-i="more"></span></button>
+</nav>
+<div id="msheet" class="ov"><div class="sheet"><div class="grab"></div><div class="sgrid" id="sgrid"></div></div></div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(4,6,14,.85);display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto;z-index:9}
+.ov.on{display:flex}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;max-width:760px;width:100%;position:relative;overflow:hidden}
+.x{position:absolute;right:12px;top:8px;background:none;border:0;color:var(--mu);font-size:30px;cursor:pointer;z-index:2;line-height:1}
+.hero-top{display:flex;gap:16px;align-items:center;padding:22px 20px;background:linear-gradient(135deg,var(--card2),var(--card));border-bottom:1px solid var(--line)}
+.hero-top .av{width:88px;height:88px;flex:0 0 88px}
+.hero-top h2{font-size:26px;line-height:1.1}
+.meta{color:var(--mu);font-size:13px;margin-top:5px}
+.bd{padding:6px 20px 20px}
+.sec{padding:16px 0;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:0}
+.sec h4{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.build{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.bs{text-align:center;cursor:pointer;position:relative;min-width:0}
+.bs .ic{margin:0 auto 5px;width:100%;max-width:60px;height:auto}
+.bs b{font-size:11.5px;display:block;line-height:1.2}
+.pr{display:block;font-size:10.5px;color:var(--gold);margin-top:2px}
+.pr2{color:var(--gold);font-size:12px;font-weight:700}
+.tot{float:right;color:var(--gold);text-transform:none;letter-spacing:0;font-weight:700}
+.gt{display:block;color:var(--gold);font-size:12px;margin-top:3px}
+.bs i{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;font-weight:800;background:var(--gold);color:#1d1704;border-radius:99px;padding:0 6px}
+.alt{display:flex;gap:10px;flex-wrap:wrap}
+.alt .bs{width:74px}
+.alt .bs .ic{max-width:46px}
+#tip{display:none;margin-top:12px;background:var(--card2);padding:11px 13px;border-radius:12px;font-size:13px;border-left:3px solid var(--gold)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:var(--card2);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
+.mini .ic{width:46px;height:46px;flex:0 0 46px}
+.mini b{display:block;font-size:14px}
+.mini small{color:var(--mu);font-size:12px;display:block;line-height:1.35}
+.tal{display:grid;gap:6px;margin-top:8px}
+.tal div{font-size:13px}
+.tal i{font-style:normal;font-size:11px;font-weight:800;color:var(--gold);margin-right:6px}
+.vs{display:grid;gap:10px}
+.vs .row{display:flex;gap:10px;align-items:center}
+.vs .row b{font-size:13px;min-width:120px}
+.vs .row .irow .ii{width:74px}
+.vs .row .ii .ic{width:42px;height:42px}
+@media(max-width:560px){.build{grid-template-columns:repeat(3,1fr);row-gap:16px}.duo{grid-template-columns:1fr}.vs .row{flex-direction:column;align-items:flex-start}}
+.welcome{max-width:420px;text-align:center;margin-top:12vh;padding:28px 22px}
+.welcome h2{font-size:22px;margin:6px 0 4px}
+.welcome p{color:var(--mu)}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.wl button{background:var(--card2);border:1px solid var(--line);padding:16px;border-radius:14px;cursor:pointer;font-weight:700;font-size:16px}
+.wl button:hover{border-color:var(--gold)}
+.wl small{display:block;color:var(--mu);font-weight:400;font-size:12px}
+</style>
+<div id="md" class="ov"><div class="box"><button class="x" id="mx" aria-label="Kapat">×</button><div id="mb"></div></div></div>
+<style>
+.pkbox{max-width:760px;padding:18px}
+.pkbox h3{font-size:17px;margin-bottom:10px}
+.pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:6px;max-height:58vh;overflow:auto;margin-top:6px}
+.pkg button{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;min-width:0}
+.pkg button:hover{border-color:var(--gold)}
+.pkg button small{color:var(--gold);font-size:10.5px}
+.pkg .ic{width:46px;height:46px}
+.fv{position:absolute;top:6px;left:6px;background:none;border:0;padding:2px;cursor:pointer;line-height:0;z-index:1}
+.fvb{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:6px 10px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-size:13px;margin-top:8px}
+</style>
+<div id="pk" class="ov"><div class="box pkbox"><button class="x" id="pkx" aria-label="Kapat">×</button><h3 id="pkt"></h3><input id="pkq" class="inp" autocomplete="off" style="margin-bottom:8px"><div class="bar" id="pkr" style="margin-bottom:4px"></div><div class="pkg" id="pkg"></div></div></div>
+<div id="ip" class="ov"><div class="box pkbox"><button class="x" id="ipx" aria-label="Kapat">×</button><h3 id="ipt"></h3><input id="ipq" class="inp" autocomplete="off" style="margin-bottom:8px"><div class="bar" id="ipr" style="margin-bottom:4px"></div><div class="pkg" id="ipg"></div></div></div>
+<div id="wel" class="ov"><div class="box welcome">
+  <div style="font-size:40px">⚔️</div>
+  <h2>Dil seçin · Choose language</h2>
+  <p>Siteyi hangi dilde kullanmak istersin?<br>Which language do you want to use?</p>
+  <div class="wl"><button data-w="tr">Türkçe<small>Devam et</small></button><button data-w="en">English<small>Continue</small></button></div>
+  <p style="font-size:12px;margin-top:14px">Sonra sağ üstten değiştirebilirsin · Change it later at the top right</p>
+</div></div>
+
+<style>
+/* ===== MOBİL ÖNCELİKLİ ===== */
+.bnav{display:none}
+@media(max-width:760px){
+ body{font-size:15px;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+ .topin{padding:calc(8px + env(safe-area-inset-top)) 14px 8px;gap:8px}
+ #tabs{display:none}
+ .logo{font-size:18px}
+ .lang{margin-left:auto}
+ main{padding:16px 12px 24px}
+ .ph h1{font-size:23px}.ph p{font-size:14px}
+ .inp,input,textarea,select{font-size:16px!important}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:8;background:rgba(14,18,34,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav button{flex:1;background:none;border:0;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;padding:5px 0;cursor:pointer;min-height:50px}
+ .bnav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+ .bnav button.on{color:var(--gold)}
+ .bnav button.on svg{fill:rgba(242,189,75,.15)}
+ .chip{padding:9px 14px;font-size:13.5px}
+ .bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+ .bar::-webkit-scrollbar{display:none}
+ .bar .chip{flex:0 0 auto}
+ #rtypes,#threats,#myrole{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+ .grid{grid-template-columns:repeat(3,1fr);gap:8px}
+ .h{padding:12px 4px 10px;border-radius:14px}
+ .h .av{width:54px;height:54px}
+ .h .n{font-size:13px}.h .r{font-size:10.5px}
+ .h:hover{transform:none}
+ .ov{padding:0;align-items:flex-end}
+ .box{border-radius:20px 20px 0 0;max-height:94vh;overflow:auto;border-bottom:0}
+ #md .box{max-height:100vh;height:100%;border-radius:0}
+ .x{position:sticky;top:0;float:right;background:rgba(18,23,41,.9);border-radius:50%;width:40px;height:40px;margin:6px 6px 0 0;font-size:26px}
+ .hero-top{padding:18px 14px}
+ .hero-top .av{width:72px;height:72px;flex-basis:72px}
+ .hero-top h2{font-size:23px}
+ .bd{padding:4px 14px calc(20px + env(safe-area-inset-bottom))}
+ .build{grid-template-columns:repeat(3,1fr);row-gap:16px}
+ .welcome{margin-top:0;border-radius:20px 20px 0 0;max-width:none;padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+ .pkbox{max-width:none;padding:14px 12px calc(14px + env(safe-area-inset-bottom))}
+ .pkg{grid-template-columns:repeat(4,1fr);max-height:62vh}
+ .pkg button{font-size:10.5px;padding:7px 2px}
+ .ig,.eg{grid-template-columns:1fr}
+ .it{padding:12px}
+ .slots{gap:4px}
+ .ds{min-height:84px;font-size:10px;padding:3px 1px}
+ .ds .av{width:38px;height:38px}
+ .ds .ln{display:none}
+ .sug{grid-template-columns:1fr}
+ .simtop{gap:8px}
+ .simtop .btn2{flex:1;padding:10px 8px;font-size:13px}
+ .hbtn{width:100%}
+ .sslots{grid-template-columns:repeat(3,1fr);padding:10px;gap:6px}
+ .ss{min-height:108px}
+ .qz{padding:18px 14px}
+ .qq{font-size:18px}
+ .qo button{padding:15px 14px;min-height:52px}
+ .cmpsel{grid-template-columns:1fr auto 1fr;gap:6px}
+ .cmpsel .hbtn{flex-direction:column;padding:10px 6px;text-align:center;gap:4px;width:auto}
+ .cmpsel .hbtn .meta{display:none}
+ .form{padding:14px}
+ .send{width:100%}
+ .irow .ii{width:84px}
+ .vs .row b{min-width:0}
+ .note{font-size:12px}
+}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;padding:8px 14px calc(18px + env(safe-area-inset-bottom))}
+.grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:4px auto 14px}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sgrid button{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 6px;font-weight:700;font-size:13px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.sgrid button.on{border-color:var(--gold);color:var(--gold)}
+.sgrid .e{font-size:22px}
+@media(hover:none){.h:hover,.qo button:hover{transform:none}}
+</style>
+<script>
+/* ================= DİL ================= */
+const UI={
+tr:{logo:"Rehberi",tH:"Kahramanlar",tC:"Karşı Ekipman",tI:"Ekipmanlar",tS:"Savaş Büyüleri",tE:"Amblemler",tR:"Hata Bildir",hT:"Tüm Kahramanlar",hP:"Bir kahraman seç: build, amblem, savaş büyüsü ve ona karşı ne alınacağını gör.",search:"Kahraman ara…",isearch:"Ekipman ara…",all:"Hepsi",heroes:"kahraman",soon:"YAKINDA",dmg:"Hasar",build:"Ekipman sırası",alt:"Duruma göre değiştir",emb:"Amblem",spell:"Savaş büyüsü",vs:"Bu kahramana karşı ne alınır?",tap:"Bir ekipmana dokun, ne işe yaradığını gör.",when:"Ne zaman",roam:"Dolaşım yapıyorsan botunu 250 altına Hareket Kutsaması ile kutsa: Gizle (hareketlilik artışı), Cesaretlendir (takım güçlendirme), İyilik (ek iyileştirme) veya Dehşet Darbesi (tekli hedef hasarı).",soonNote:"Bu kahraman 16 Aralık 2026'da çıkıyor; build tahmindir.",artNote:"Ekipman adları oyunun Türkçe sürümündeki adlardır; İngilizce adları yanında küçük yazar. Kahraman ve ekipman görselleri oyunun resmi çizimleri değil, bu site için çizilmiş özgün ikonlardır. Build'ler rol ve hasar türüne göre hazırlanmıştır; yama değişince oyun içi öneriyle karşılaştır.",cT:"Rakibe Göre Ekipman",cP:"Rakip takımda ne çoksa onu seç, sana uygun ekipmanları gösterelim.",c1:"Senin rolün",c2:"Rakipte ne çok? (birden fazla seçebilirsin)",pick:"Rolünü ve rakipte neyin çok olduğunu seç.",iT:"Ekipmanlar",iP:"Her ekipman ne işe yarar, ne zaman alınır.",sT:"Savaş Büyüleri",sP:"Maç başında seçilen 12 büyü ve kimin kullanması gerektiği.",eT:"Amblemler",eP:"7 amblem, temel bonusları ve öne çıkan yetenekleri. Her maçta 3 yetenek seçilir (1., 2. ve 3. kademe).",tier:"Kademe",bestFor:"Kimler için",cd:"Bekleme",orig:"Oyundaki adı",phys:"Fiziksel",mag:"Büyü",mix:"Karışık",rT:"Hata / Eksik Bildir",rP:"Yanlış bir bilgi, eksik bir kahraman veya ekipman mı gördün? Buradan yaz, düzeltelim.",rType:"Ne tür bir sorun?",rt1:"Yanlış bilgi",rt2:"Eksik kahraman / ekipman",rt3:"Çeviri hatası",rt4:"Öneri",rt5:"Diğer",rHero:"Hangi kahraman veya ekipman? (isteğe bağlı)",rMsg:"Açıklama",rMsgPh:"Ne yanlış, doğrusu ne olmalı?",rSend:"Gönder",rOk:"Teşekkürler! Bildirimin alındı.",rErr:"Gönderilemedi. Biraz sonra tekrar dene.",rNo:"Bildirim gönderebilmek için siteye giriş yapmış ve yetkili olman gerekiyor.",rShort:"Lütfen en az birkaç kelime yaz.",rAdm:"Gelen bildirimler (sadece sen görürsün)",rNone:"Henüz bildirim yok.",rLoad:"Yükleniyor…",total:"Toplam"},
+en:{logo:"Guide",tH:"Heroes",tC:"Counter",tI:"Items",tS:"Battle Spells",tE:"Emblems",tR:"Report",hT:"All Heroes",hP:"Pick a hero to see the build, emblem, battle spell and what to buy against it.",search:"Search hero…",isearch:"Search item…",all:"All",heroes:"heroes",soon:"SOON",dmg:"Damage",build:"Item order",alt:"Situational swaps",emb:"Emblem",spell:"Battle spell",vs:"What to buy against this hero?",tap:"Tap an item to see what it does.",when:"When",roam:"If you roam, bless your boots for 250 gold: Conceal (mobility), Encourage (team buff), Favor (extra healing) or Dire Hit (single-target damage).",soonNote:"This hero releases on 16 Dec 2026; the build is an estimate.",artNote:"Hero and item pictures are original icons drawn for this site, not the game's official art. Builds are based on role and damage type; compare with the in-game suggestion after patches.",cT:"Items by Enemy",cP:"Pick what the enemy team has a lot of and we'll show items for you.",c1:"Your role",c2:"What does the enemy have a lot of? (pick several)",pick:"Pick your role and what the enemy has a lot of.",iT:"Item Glossary",iP:"What each item does and when to buy it.",sT:"Battle Spells",sP:"The 12 spells picked before the match and who should use them.",eT:"Emblems",eP:"7 emblems, their base bonuses and key talents. You pick 3 talents each match (tier 1, 2 and 3).",tier:"Tier",bestFor:"Best for",cd:"Cooldown",orig:"In-game name",phys:"Physical",mag:"Magic",mix:"Mixed",rT:"Report a Mistake",rP:"Spotted wrong info or a missing hero or item? Tell us here and we will fix it.",rType:"What kind of issue?",rt1:"Wrong info",rt2:"Missing hero / item",rt3:"Translation error",rt4:"Suggestion",rt5:"Other",rHero:"Which hero or item? (optional)",rMsg:"Description",rMsgPh:"What is wrong, and what should it be?",rSend:"Send",rOk:"Thanks! Your report was received.",rErr:"Could not send. Try again in a moment.",rNo:"You need to be signed in with access to send a report.",rShort:"Please write at least a few words.",rAdm:"Incoming reports (only you see this)",rNone:"No reports yet.",rLoad:"Loading…",total:"Total"}
+};
+let L="";try{L=localStorage.getItem("mlbbLang")||""}catch(e){}
+const T=k=>UI[L==="en"?"en":"tr"][k]||k;
+const X=a=>Array.isArray(a)?a[L==="en"?1:0]:a;
+
+/* ================= ROLLER ================= */
+const ROLES={t:["Tank","Tank"],f:["Dövüşçü","Fighter"],a:["Suikastçı","Assassin"],m:["Büyücü","Mage"],x:["Nişancı","Marksman"],s:["Destek","Support"]};
+const RCOL={t:"#5b8def",f:"#e58a52",a:"#e05a77",m:"#a678f0",x:"#e2bf55",s:"#4fcf9a"};
+
+/* ================= ÇİZGİ İKONLAR (özgün) ================= */
+const G={
+sword:'M15 3h6v6L10 20l-3-3zM5 15l4 4M3 21l3-3',
+axe:'M6 21l9-13M11 4c5-1 9 3 10 8-4-1-6 0-8-2s-3-4-2-6z',
+bow:'M6 3c8 3 8 15 0 18M6 3v18M3 12h16m-3-3 3 3-3 3',
+gun:'M3 8h15l3 2v3H10l-2 6H5l1-6H3z',
+spear:'M4 20L17 7M15 3h6v6l-3-1-2-2z',
+scythe:'M6 21l8-15M13 5c4-3 8-1 9 3-3-2-6-1-8 1',
+claw:'M5 20c2-6 3-11 2-16 3 4 4 10 3 16M10 20c2-6 3-11 2-16 3 4 4 10 3 16M15 20c2-6 3-11 2-16 3 4 4 10 3 16',
+staff:'M6 21l8-11M17 3a4 4 0 110 8 4 4 0 010-8z',
+orb:'M12 4a7 7 0 110 14 7 7 0 010-14zM7 21h10',
+bolt:'M13 2L5 14h6l-1 8 8-12h-6z',
+crystal:'M12 2l6 7-6 13-6-13zM6 9h12',
+book:'M4 4h7c1 0 1 1 1 1v15c0-1-1-1-1-1H4zM20 4h-7c-1 0-1 1-1 1v15c0-1 1-1 1-1h7z',
+hourglass:'M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9',
+feather:'M20 3C10 4 5 10 4 20M20 3c-1 7-5 12-11 13M8 14l6-6',
+wings:'M12 13C8 7 4 6 2 7c1 4 4 7 10 8zM12 13c4-6 8-7 10-6-1 4-4 7-10 8zM12 15v6',
+flame:'M12 2c1 4 6 6 6 12a6 6 0 01-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z',
+snow:'M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 3.5l3 2 3-2M9 20.5l3-2 3 2',
+drop:'M12 2c4 6 7 9 7 13a7 7 0 01-14 0c0-4 3-7 7-13z',
+shield:'M12 2l8 3v6c0 6-4 10-8 11-4-1-8-5-8-11V5z',
+helm:'M4 15a8 8 0 0116 0v4h-5v-4H9v4H4z',
+armor:'M7 3h10l4 4-3 3v11H6V10L3 7zM9 3c0 3 6 3 6 0',
+belt:'M2 9h20v6H2zM9 7h6v10H9z',
+cross:'M12 3v18M5 9h14',
+leaf:'M4 20C4 9 10 4 21 3c-1 11-6 17-17 17zM4 20L14 10',
+spikes:'M12 2l3 6 6-2-3 6 4 4-6 1v5l-4-3-4 3v-5l-6-1 4-4-3-6 6 2z',
+boot:'M7 2h7v10l6 3c1 1 1 3 0 5H5c-1 0-1-1-1-2l3-6zM7 7h7',
+lantern:'M9 2h6v3H9zM7 6h10l-1 13H8zM9 21h6',
+flask:'M9 2h6M10 2v6l-6 11c-1 2 0 3 2 3h12c2 0 3-1 2-3L14 8V2',
+eye:'M2 12c5-8 15-8 20 0-5 8-15 8-20 0zM12 9a3 3 0 110 6 3 3 0 010-6z',
+star:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',
+/* büyüler */
+skull:'M12 2a8 8 0 00-8 8c0 3 2 5 3 6v4h10v-4c1-1 3-3 3-6a8 8 0 00-8-8zM9 10h.01M15 10h.01M10 20v-3M14 20v-3',
+paw:'M12 13c3 0 6 3 6 6s-3 2-6 2-6 1-6-2 3-6 6-6zM6 9a2 2 0 110 4 2 2 0 010-4zM18 9a2 2 0 110 4 2 2 0 010-4zM9 3a2 2 0 110 4 2 2 0 010-4zM15 3a2 2 0 110 4 2 2 0 010-4z',
+wind:'M3 8h12a3 3 0 10-3-3M3 12h17a3 3 0 11-3 3M3 16h8',
+heart:'M12 21C5 15 2 11 2 7a5 5 0 0110-1 5 5 0 0110 1c0 4-3 8-10 14z',
+stone:'M5 8l4-5h6l4 5-2 12H7zM5 8h14',
+spark:'M12 2v6M12 16v6M2 12h6M16 12h6M5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4',
+fire:'M4 20l10-10M14 4l6 6-8 8-6-6zM17 3l4 4',
+flick:'M4 18h6M7 15v6M14 4l6 6M20 4l-6 6M10 14l4-4',
+door:'M6 21V5a2 2 0 012-2h8a2 2 0 012 2v16M3 21h18M12 7v4M10 9h4',
+mirror:'M12 2l8 3v6c0 6-4 10-8 11-4-1-8-5-8-11V5zM8 12l3 3 5-6'
+};
+function svgG(g,w=1.7){return `<g fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${g}"/></g>`}
+const CAT={atk:["Fiziksel Saldırı","Physical Attack","#e58a52"],mag:["Büyü Saldırısı","Magic Attack","#a678f0"],def:["Savunma","Defense","#5b8def"],mov:["Botlar","Boots","#4fcf9a"]};
+function tile(g,c,cls="ic",size=56){
+ return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 56 56" aria-hidden="true" style="color:#eceefa"><rect x="1.5" y="1.5" width="53" height="53" rx="13" fill="#161c33" stroke="${c}" stroke-width="2"/><rect x="5" y="5" width="46" height="46" rx="10" fill="none" stroke="${c}" stroke-opacity=".25"/><g transform="translate(14 14) scale(1.17)">${svgG(g)}</g></svg>`;
+}
+const iicon=(n,s)=>{const it=IT[n];return tile(it?G[it[1]]:G.star,it?CAT[it[0]][2]:"#777","ic",s)};
+
+/* ================= HEROES ================= */
+/* ad|roller|hasar|etiket|profil|yeni */
+const RAW=`Aamon|a|p|burst|asP
+Akai|t|p|cc|tank
+Aldous|f|p|burst|fig
+Alice|mt|m|heal,cc|mageT
+Alpha|f|p|heal|fig
+Alucard|fa|p|heal,burst|fig
+Angela|s|m|heala,shield|sup
+Argus|f|p|heal|figAs
+Arlott|fa|p|burst,mob|fig
+Atlas|t|m|cc|roamT
+Aulus|f|p|heal,aspd|figAs
+Aurora|m|m|cc,burst|mage
+Badang|f|p|cc|fig
+Balmond|f|p|heal|fig
+Bane|fm|p|burst|fig
+Barats|tf|p|tank|tankJ
+Baxia|t|m|tank|tankJ
+Beatrix|x|p|burst|mkCrit
+Belerick|t|m|tank|roamT
+Benedetta|af|p|burst,mob|fig
+Brody|x|p|burst|mkCrit
+Bruno|x|p|aspd|mkCrit
+Carmilla|st|m|cc|roamT
+Cecilion|m|m|burst|mage
+Chang'e|m|m|burst|mage
+Chip|st|m|cc|roamT
+Chou|f|p|cc,burst|fig
+Cici|f|p|heal|figAs
+Claude|x|p|aspd|mkAs
+Clint|x|p|burst|mkCrit
+Cyclops|m|m|burst|mage
+Diggie|s|m|cc|sup
+Dori|m|m|cc,burst|mage|1
+Dyrroth|f|p|burst|fig
+Edith|tx|h|cc|roamT
+Esmeralda|mt|m|shield,heal|mageT
+Estes|s|m|heala|sup
+Eudora|m|m|burst|mage
+Fanny|a|p|burst,mob|asP
+Faramis|ms|m|heala|sup
+Floryn|s|m|heala|sup
+Franco|t|p|cc|roamT
+Fredrinn|ft|p|heal,tank|tankJ
+Freya|f|p|heal|figAs
+Gatotkaca|tf|m|cc|roamT
+Gloo|t|m|tank|tank
+Gord|m|m|burst|mage
+Granger|x|p|burst|mkCrit
+Grock|tf|p|cc|roamT
+Guinevere|fm|m|burst,cc|mageF
+Gusion|am|m|burst,mob|asM
+Hanabi|x|p|aspd|mkAs
+Hanzo|a|p|burst|asP
+Harith|m|m|burst,mob|mage
+Harley|am|m|burst|asM
+Hayabusa|a|p|burst,mob|asP
+Helcurt|a|p|burst|asP
+Hilda|ft|p|heal|fig
+Hirara|a|p|burst,mob|asP
+Hylos|t|m|tank|tank
+Irithel|x|p|aspd|mkAs
+Ixia|x|p|aspd|mkAs
+Jawhead|f|p|cc|fig
+Johnson|ts|p|cc|roamT
+Joy|a|m|burst,mob|asM
+Julian|fm|m|burst|mageF
+Kadita|ma|m|cc,burst|mage
+Kagura|m|m|burst|mage
+Kaja|sf|m|cc|roamT
+Kalea|sf|m|heala,cc|roamT
+Karina|a|m|burst|asM
+Karrie|x|h|aspd|mkKarrie
+Khaleed|f|p|heal,mob|fig
+Khufra|t|p|cc|roamT
+Kimmy|xm|m|aspd|mkMag
+Lancelot|a|p|burst,mob|asP
+Lapu-Lapu|f|p|heal|fig
+Layla|x|p|burst|mkCrit
+Leomord|f|p|heal|fig
+Lesley|xa|p|burst|mkCrit
+Ling|a|p|burst,mob|asP
+Lolita|ts|p|shield|roamT
+Lukas|f|p|heal|fig
+Lunox|m|m|burst,heal|mage
+Luo Yi|m|m|cc|mage
+Lylia|m|m|burst|mage
+Marcel|st|m|cc|roamT
+Martis|f|p|cc|fig
+Masha|ft|p|heal|figAs
+Mathilda|sa|m|heala,mob|sup
+Melissa|x|p|burst|mkAs
+Minotaur|ts|p|cc|roamT
+Minsitthar|f|p|cc|fig
+Miya|x|p|aspd|mkAs
+Moskov|x|p|aspd|mkAs
+Nana|ms|m|cc|mage
+Natalia|a|p|burst|asP
+Natan|xm|m|aspd|mkMag
+Nolan|a|p|burst|asP
+Novaria|m|m|burst|mage
+Obsidia|xm|m|burst|mkMag
+Odette|m|m|cc,burst|mage
+Paquito|f|p|burst|fig
+Pharsa|m|m|burst|mage
+Phoveus|f|m|mob|mageF
+Popol and Kupa|x|p|aspd|mkAs
+Rafaela|s|m|heala|sup
+Roger|fx|p|aspd|mkCrit
+Ruby|ft|p|heal,cc|figAs
+Saber|a|p|burst|asP
+Selena|am|m|cc,burst|asM
+Silvanna|fm|m|cc,burst|mageF
+Sora|fa|p|burst,mob|fig
+Sun|f|p|aspd|figAs
+Suyou|af|p|burst|asP
+Terizla|ft|p|cc|fig
+Thamuz|f|p|heal|figAs
+Tigreal|t|p|cc|roamT
+Uranus|t|m|tank,heal|tank
+Vale|m|m|cc|mage
+Valentina|m|m|burst|mage
+Valir|m|m|cc|mage
+Vexana|m|m|cc,burst|mage
+Wanwan|x|p|aspd|mkAs
+X.Borg|f|p|heal|fig
+Xavier|m|m|burst|mage
+Yi Sun-shin|xa|p|burst,mob|mkCrit
+Yin|f|p|burst|fig
+Yu Zhong|f|p|heal|fig
+Yve|m|m|cc|mage
+Zetian|m|m|burst|mage
+Zhask|m|m|burst|mage
+Zhuxin|m|m|burst|mage
+Zilong|fa|p|aspd,mob|figAs`;
+const H=RAW.split("\n").map(l=>{const [n,r,d,t,p,nw]=l.split("|");return{n,r:r.split(""),d,t:t?t.split(","):[],p,nw:!!nw}}).sort((a,b)=>a.n.localeCompare(b.n,"en"));
+
+/* ================= ITEMLAR =================
+ EN ad: [kategori, ikon, TR ad, [TR açıklama, EN], [TR ne zaman, EN], uygun roller] */
+const IT={
+"Sky Piercer":["atk","spear","Gök Kıran",["Ucuz karma item; son vuruşu yaptıkça güçlenir, canı azalan rakibi bitirmeye yardım eder.","Cheap hybrid item; grows with last hits and helps finish low-HP enemies."],["Kill bitiren suikastçı ve dövüşçülerde.","Assassins and fighters who finish kills."],"afm"],
+"Power Potion":["atk","flask","Güç İksiri",["Tüketilen iksir; kısa süreliğine fiziksel gücünü artırır.","Consumable potion; briefly boosts physical power."],["Altının fazla kalınca veya kritik bir savaştan önce.","When you have spare gold or before a key fight."],"fax"],
+"Windtalker":["atk","feather","Fırtına",["Hareket hızı, saldırı hızı ve zincirleme şimşek hasarı.","Movement speed, attack speed and chain lightning."],["Hareketli nişancılarda.","Mobile marksmen."],"x"],
+"Blade of the Heptaseas":["atk","sword","Yedi Deniz'in Kılıcı",["Fiziksel saldırı; savaş dışındaki hedefe ilk vuruşta ekstra hasar.","Physical attack; extra damage on the first hit vs an out-of-combat target."],["Pusu kuran suikastçılarda.","Ambushing assassins."],"af"],
+"Golden Staff":["atk","staff","Altın Asa",["Saldırı hızını vuruş etkilerine çevirir, etkiler daha sık tetiklenir.","Turns attack speed into more frequent on-hit effects."],["Vuruş etkisine dayanan nişancılarda (Karrie, Claude).","On-hit marksmen (Karrie, Claude)."],"x"],
+"Hunter Strike":["atk","spear","Avcı Darbesi",["Penetrasyon ve hareket hızı patlaması.","Penetration and a burst of movement speed."],["Fiziksel suikastçı ve dövüşçülerin ilk itemı.","First item for physical assassins and fighters."],"af"],
+"Haas's Claws":["atk","claw","Haas'ın Pençeleri",["Saldırı hızı ve güçlü can çalma.","Attack speed and strong lifesteal."],["Kendini iyileştirmesi gereken nişancılarda.","Marksmen who need sustain."],"fx"],
+"Rose Gold Meteor":["atk","shield","Midas'ın Kılıcı",["Fiziksel saldırı ve büyü savunması; canın düşünce kalkan.","Physical attack and magic defense; shield at low HP."],["Büyü burst'üne karşı fiziksel hasarcılarda.","Physical carries facing magic burst."],"afx"],
+"Corrosion Scythe":["atk","scythe","Bozulma Tırpanı",["Saldırı hızı; vuruşlar ek büyü hasarı yapar ve yavaşlatır.","Attack speed; hits add magic damage and slow."],["Saldırı hızlı nişancı ve dövüşçülerde.","Attack-speed marksmen and fighters."],"xf"],
+"Sea Halberd":["atk","spear","Atlantis Kargısı",["Saldırı hızı ve rakibin iyileşmesini azaltma (anti-heal).","Attack speed and anti-heal."],["Rakipte iyileşen veya can çalan çoksa.","Against healers and lifesteal."],"afx"],
+"Malefic Roar":["atk","spikes","Korkunç Silah",["Fiziksel penetrasyon; zırhı yüksek hedeflere daha da etkili.","Physical penetration; stronger vs high armor."],["Rakip tank ağırlıklıysa.","Against tank-heavy teams."],"afx"],
+"War Axe":["atk","axe","Kinci Balta",["Savaştıkça artan fiziksel saldırı, bekleme azaltma ve can.","Stacking physical attack in combat, CDR and HP."],["Uzun savaşan dövüşçülerde.","Fighters in long fights."],"fa"],
+"Malefic Gun":["atk","gun","Kaotik Silah",["Fiziksel penetrasyon; temel saldırı menzilini artırır.","Physical penetration; increases basic attack range."],["Rakipte zırhlı tank ve dövüşçü varsa.","When the enemy has armored frontliners."],"x"],
+"Great Dragon Spear":["atk","spear","Ulu Ejder Mızrağı",["Kritik ve hareket hızı; ultiden sonra güçlenme.","Crit and movement speed; empowered after ultimate."],["Kritikli dövüşçü ve suikastçılarda.","Crit fighters and assassins."],"fax"],
+"Demon Hunter Sword":["atk","sword","Canavar Avcısı Kılıcı",["Saldırı hızı; vuruşlar hedefin canına göre ekstra hasar yapar.","Attack speed; hits deal extra damage based on target HP."],["Canı yüksek tank ve dövüşçülere karşı.","Against high-HP tanks and fighters."],"xf"],
+"Endless Battle":["atk","sword","Bitmeyen Savaş",["Hasar, can ve can çalma; yetenekten sonra güçlü vuruş.","Damage, HP, lifesteal; empowered hit after skills."],["Dövüşçülerde çok yönlü item.","Versatile fighter item."],"fa"],
+"Berserker's Fury":["atk","sword","Vahşi Savaşçının Öfkesi",["Kritik şansı ve kritik hasarını artırır.","Crit chance and crit damage."],["Kritikle vuran nişancı ve suikastçılarda.","Crit marksmen and assassins."],"xa"],
+"Blade of Despair":["atk","sword","Umutsuzluk Kılıcı",["Çok yüksek fiziksel saldırı; canı yarının altındaki hedeflere ekstra hasar.","Huge physical attack; extra damage to targets under half HP."],["Geç oyunda kill bitirmek için.","Late game, to finish kills."],"afx"],
+"Magic Potion":["mag","flask","Büyü İksiri",["Tüketilen iksir; kısa süreliğine büyü gücünü artırır.","Consumable potion; briefly boosts magic power."],["Altının fazla kalınca veya kritik bir savaştan önce.","When you have spare gold or before a key fight."],"m"],
+"Flask of the Oasis":["mag","flask","Vaha Matarası",["İyileştirme ve kalkan gücünü artırır, bekleme azaltır.","Boosts healing and shields, CDR."],["İyileştiren desteklerde.","Healing supports."],"s"],
+"Divine Glaive":["mag","staff","Adalet Kılıcı",["Yüksek büyü penetrasyonu.","High magic penetration."],["Rakip büyü savunması topladıysa.","When enemies stack magic defense."],"max"],
+"Genius Wand":["mag","staff","Akıllı Asa",["Büyü penetrasyonu; rakibin büyü savunmasını düşürür.","Magic penetration; lowers enemy magic defense."],["Dayanıklı rakiplere karşı erken.","Early vs durable enemies."],"mx"],
+"Concentrated Energy":["mag","drop","Konsantre Enerji",["Büyü gücü, can ve büyüyle can çalma.","Magic power, HP and magic lifesteal."],["Savaşta kalan büyücü ve dövüşçülerde.","Mages and fighters in fights."],"mf"],
+"Clock of Destiny":["mag","hourglass","Kader Saati",["Büyü gücü, can ve mana; büyü hasarı veren dayanıklı kahramanlar için.","Magic power, HP and mana; for durable magic-damage heroes."],["Alice, Esmeralda gibi ön safta duran büyücülerde.","Frontline mages like Alice and Esmeralda."],"mt"],
+"Feather of Heaven":["mag","feather","Cennet Tüyü",["Büyü gücü, saldırı hızı; vuruşlara ek büyü hasarı.","Magic power, attack speed; magic damage on hit."],["Vuruşla büyü hasarı yapanlarda (Kimmy, Natan).","On-hit magic users (Kimmy, Natan)."],"mx"],
+"Ice Queen Wand":["mag","snow","Buz Kraliçesinin Değneği",["Büyü gücü; hasar verince yavaşlatır.","Magic power; slows on damage."],["Kaçan, hareketli rakiplere karşı.","Against slippery enemies."],"m"],
+"Glowing Wand":["mag","flame","Parlayan Asa",["Hedefi canına göre yakar, iyileşmesini azaltır.","Burns based on HP and reduces healing."],["Canı yüksek ve iyileşen rakiplere karşı.","Vs high-HP and healing enemies."],"ms"],
+"Fleeting Time":["mag","hourglass","Fâni Zaman",["Bekleme azaltma; kill ve asistte ulti süresi kısalır.","CDR; kills/assists cut ultimate cooldown."],["Ultisi önemli büyücü ve desteklerde.","Ult-reliant mages and supports."],"ms"],
+"Enchanted Talisman":["mag","book","Büyülü Tılsım",["Büyü gücü, can; mana yenileme ve bekleme süresi düşürme.","Magic power, HP; mana regen and cooldown reduction."],["Yeteneklerini sık kullanan büyücü ve desteklerde.","Mages and supports who spam skills."],"ms"],
+"Blood Wings":["mag","wings","Kan Kanatları",["Büyük büyü gücü ve can; kalkan verir.","Large magic power and HP; grants a shield."],["Geç oyun büyücü itemı.","Late game mage item."],"max"],
+"Starlium Scythe":["mag","scythe","Starlium Tırpanı",["Yetenekten sonraki vuruş ek gerçek hasar yapar.","Hit after a skill deals extra true damage."],["Sürekli yetenek kullanan büyü dövüşçülerinde.","Magic fighters spamming skills."],"mf"],
+"Lightning Truncheon":["mag","bolt","Yıldırım Copu",["Büyü gücü ve hedefler arasında seken şimşek hasarı.","Magic power and bouncing lightning damage."],["Burst büyücülerde.","Burst mages."],"ma"],
+"Wishing Lantern":["mag","lantern","Dilek Feneri",["Hedefin canına göre ek büyü hasarı.","Extra magic damage based on target HP."],["Tanklara karşı büyücülerde.","Mages vs tanks."],"m"],
+"Holy Crystal":["mag","crystal","Kutsal Kristal",["Büyü gücünü yüzdelik olarak artırır.","Percentage magic power boost."],["Geç oyunda hasarı katlamak için.","Late game damage multiplier."],"max"],
+"Stone Potion":["def","flask","Kaya İksiri",["Tüketilen iksir; kısa süreliğine dayanıklılığını artırır.","Consumable potion; briefly boosts durability."],["Altının fazla kalınca veya kritik bir savaştan önce.","When you have spare gold or before a key fight."],"tfs"],
+"Thunder Belt":["def","belt","Gök Gürültüsü Kemeri",["Yetenekten sonraki vuruş ek gerçek hasar yapar ve yavaşlatır.","Hit after a skill deals true damage and slows."],["Hasar da yapmak isteyen tanklarda.","Tanks that want damage."],"tf"],
+"Oracle":["def","eye","Kâhin",["Büyü savunması; kalkan ve iyileşmeyi güçlendirir.","Magic defense; boosts shields and healing."],["Kendini iyileştiren tank ve dövüşçülerde.","Self-healing tanks and fighters."],"tfs"],
+"Radiant Armor":["def","armor","Parlak Zırh",["Büyü hasarı aldıkça artan büyü savunması.","Magic defense that stacks from magic hits."],["Sürekli büyü hasarına karşı.","Against sustained magic damage."],"tf"],
+"Winter Truncheon":["def","snow","Kış Tacı",["Aktif: kısa süre dokunulmaz olursun ama hareket edemezsin.","Active: brief invulnerability but you can't move."],["Burst'e karşı hayatta kalmak için.","To survive burst."],"tfsma"],
+"Cursed Helmet":["def","helm","Lanetli Miğfer",["Çok can verir, yakındaki rakipleri sürekli yakar.","Lots of HP, burns nearby enemies."],["Ön safta duran tanklarda.","Frontline tanks."],"t"],
+"Blade Armor":["def","spikes","Yansıma Zırhı",["Aldığın fiziksel hasarın bir kısmını yansıtır.","Reflects part of physical damage taken."],["Temel saldırılı nişancılara karşı.","Against basic-attack marksmen."],"tf"],
+"Wind of Nature":["def","leaf","Doğa Rüzgârı",["Aktif: kısa süre fiziksel hasar almazsın.","Active: brief immunity to physical damage."],["Fiziksel burst ve kritik nişancıya karşı.","Against physical burst and crit marksmen."],"axf"],
+"Dominance Ice":["def","snow","Ayaz",["Zırh ve mana; yakındaki rakiplerin saldırı hızını ve iyileşmesini düşürür.","Armor, mana; lowers nearby enemies' attack speed and healing."],["Saldırı hızı ve can çalmaya karşı.","Vs attack speed and lifesteal."],"tfs"],
+"Brute Force Breastplate":["def","armor","Vahşi Güç Zırhı",["İki savunma birden; yetenek kullandıkça hız ve savunma.","Both defenses; speed and defense on skill use."],["Dövüşçü ve tanklarda.","Fighters and tanks."],"tf"],
+"Chastise Pauldron":["def","armor","Azapdar Omuzluğu",["Fiziksel savunma; sana vuranların saldırı hızını düşürür.","Physical defense; lowers attackers' attack speed."],["Saldırı hızlı nişancı ve dövüşçülere karşı.","Against attack-speed marksmen and fighters."],"tfs"],
+"Immortality":["def","cross","Ölümsüzlük",["Öldükten sonra bir kez yeniden canlanırsın.","Revive once after death."],["Geç oyunda güvenli son item.","Safe last item in late game."],"tfaxms"],
+"Athena's Shield":["def","shield","Valkür'ün Kalkanı",["Büyü savunması ve büyü hasarına karşı kalkan.","Magic defense and a shield vs magic damage."],["Rakip büyü ağırlıklıysa.","Against magic-heavy teams."],"tfsxa"],
+"Antique Cuirass":["def","armor","Antik Zırh",["Fiziksel savunma; vuranın fiziksel saldırısını düşürür.","Physical defense; lowers attacker's physical attack."],["Rakip fiziksel ağırlıklıysa.","Against physical-heavy teams."],"tfs"],
+"Queen's Wings":["def","wings","Kıyamet Kanatları",["Canın düşünce hasar azaltma ve büyü vampiri.","Damage reduction and spell vamp at low HP."],["Savaşın ortasındaki dövüşçülerde.","Fighters in the middle of fights."],"f"],
+"Guardian Helmet":["def","helm","Gardiyan Miğferi",["Çok can ve güçlü can yenileme.","Huge HP and regeneration."],["Uzun savaşan tanklarda.","Tanks in long fights."],"t"],
+"Tough Boots":["mov","boot","Direnç Botu",["Büyü savunması; kitle kontrolü süresini kısaltır.","Magic defense; shorter crowd control."],["Rakipte çok CC veya büyü hasarı varsa.","Against heavy CC or magic damage."],"tfsam"],
+"Warrior Boots":["mov","boot","Savaşçı Botu",["Fiziksel savunma; fiziksel hasar aldıkça artar.","Physical defense that stacks."],["Fiziksel hasara karşı.","Against physical damage."],"tfasx"],
+"Swift Boots":["mov","boot","Hız Botu",["Saldırı hızı.","Attack speed."],["Nişancılarda.","Marksmen."],"xf"],
+"Rapid Boots":["mov","boot","Sürat Botu",["Savaş dışında yüksek hareket hızı.","High speed out of combat."],["Hızlı dolaşan tank ve desteklerde.","Fast-rotating tanks and supports."],"tsa"],
+"Arcane Boots":["mov","boot","Efsunlu Bot",["Büyü penetrasyonu.","Magic penetration."],["Büyücü ve büyü suikastçılarında.","Mages and magic assassins."],"max"],
+"Magic Shoes":["mov","boot","Sihirli Bot",["Bekleme süresini azaltır.","Cooldown reduction."],["Yetenek kullanan büyücü ve desteklerde.","Skill-spamming mages and supports."],"msf"],
+"Demon Shoes":["mov","boot","İblis Botu",["Mana yenileme; kill ve asistte ekstra.","Mana regen; extra on kill/assist."],["Manası çabuk biten büyücülerde.","Mana-hungry mages."],"ms"]
+};
+/* oyundaki kısa etiket ve fiyat */
+const META={"Demon Hunter Sword": ["Tank Katili", 2180], "Corrosion Scythe": ["Vurmak Yavaşlatır", 2050], "Golden Staff": ["Gelişmiş Saldırı Etkileri", 2000], "Wind of Nature": ["Fiziksel Hasar Bağışıklığı", 1910], "War Axe": ["Sürekli Hasar Artışı", 2100], "Sky Piercer": ["Son Vuruşçu Dostu", 1500], "Fleeting Time": ["Daha Çok Ulti", 2050], "Winter Truncheon": ["Geçici Dokunulmazlık", 1910], "Malefic Roar": ["Yüksek Fiziksel Zırh Delme", 2060], "Haas's Claws": ["Can Çalma", 2020], "Berserker's Fury": ["Kritik Şansı ve Kritik Hasar", 2390], "Endless Battle": ["Temel Saldırı Geliştirir", 2330], "Windtalker": ["Hasar Sektirir", 1880], "Blade of the Heptaseas": ["Suikastçı Dostu", 1950], "Blade of Despair": ["En Yüksek Fiziksel Saldırı", 3010], "Hunter Strike": ["Kısa Süreliğine Hızlandırır", 2010], "Rose Gold Meteor": ["Az Cana Kalkan Verir", 2030], "Sea Halberd": ["Şifa Etkilerini Azaltır", 2050], "Great Dragon Spear": ["BS Düşürme ve Kritik", 2140], "Malefic Gun": ["Saldırı Menzilini Arttırır", 2120], "Power Potion": ["İksir", 1500], "Enchanted Talisman": ["Mana Yenileme ve BS Düşürme", 2070], "Feather of Heaven": ["Büyü Hasarlı Temel Saldırı", 2030], "Clock of Destiny": ["Büyü Hasarlı Tanklar İçin", 2030], "Divine Glaive": ["Büyü Nüfuzu", 1970], "Holy Crystal": ["Maksimum Büyü Gücü", 3000], "Concentrated Energy": ["Sürekli Hasar Artışı", 2020], "Ice Queen Wand": ["Beceriler Yavaşlatır", 2040], "Glowing Wand": ["Şifa Etkilerini Azaltır", 2050], "Starlium Scythe": ["Temel Saldırı Geliştirir", 2120], "Blood Wings": ["Hızlandırıcı Kalkan Verir", 2100], "Lightning Truncheon": ["Beceriler Alan Hasarı Verir", 2250], "Genius Wand": ["Büyü Direnci Azaltır", 2000], "Flask of the Oasis": ["Takımdakileri Korur", 1850], "Wishing Lantern": ["Yüksek Can Antisi", 2250], "Magic Potion": ["İksir", 1500], "Blade Armor": ["Hasar Yansıtır", 1910], "Queen's Wings": ["Can Azalınca Güçlendirir", 2250], "Thunder Belt": ["Tanklar İçin Hasar", 1820], "Cursed Helmet": ["Koridor İtmeyi Kolaylaştırır", 1910], "Guardian Helmet": ["Sürekli Can Yeniler", 2500], "Antique Cuirass": ["Fiziksel Saldırıyı Azaltır", 2170], "Oracle": ["Şifa Etkilerini Güçlendirir", 1860], "Athena's Shield": ["Ani Büyü Hasarını Engeller", 2150], "Dominance Ice": ["Şifa Etkilerini Azaltır", 2010], "Immortality": ["Diriltir", 2120], "Brute Force Breastplate": ["Saldırı, Hız Artışı, Esneklik", 2070], "Chastise Pauldron": ["Rakibin Saldırı Hızını Azaltır", 2100], "Radiant Armor": ["Büyü Hasarını Azaltır", 1880], "Stone Potion": ["İksir", 1500], "Warrior Boots": ["Birikebilir Fiziksel Savunma", 720], "Tough Boots": ["Kontrol Süresini Kısaltır", 720], "Magic Shoes": ["BS Düşürme", 720], "Arcane Boots": ["Büyü Nüfuzu", 720], "Swift Boots": ["Saldırı Hızı", 720], "Rapid Boots": ["Yüksek Hareket Hızı", 720], "Demon Shoes": ["Hızlı Mana Yeniler", 720]};
+const iname=n=>L==="en"?n:(IT[n]?IT[n][2]:n);
+
+/* ================= SAVAŞ BÜYÜLERİ ================= */
+const SP={
+"Flicker":["flick","Işınlan",120,["Kısa mesafeye anında ışınlanırsın; kaçış ve baskın için.","Instantly blink a short distance; for escapes and engages."],["Neredeyse herkes; özellikle büyücü, nişancı ve tank.","Almost everyone; especially mages, marksmen and tanks."]],
+"Retribution":["paw","Misilleme",35,["Canavar ve minyonlara gerçek hasar verir; orman için şart.","True damage to monsters and minions; required for jungling."],["Ormancılar (jungler).","Junglers."]],
+"Execute":["skull","İnfaz",90,["Canı az rakibe gerçek hasar; öldürürsen bekleme kısalır.","True damage to low-HP enemies; kill resets part of the cooldown."],["Kill bitiren suikastçı ve dövüşçüler.","Assassins and fighters who finish kills."]],
+"Inspire":["spark","İlham",75,["Kısa süre saldırı hızı ve can çalma artar.","Briefly boosts attack speed and lifesteal."],["Temel saldırılı nişancı ve dövüşçüler.","Basic-attack marksmen and fighters."]],
+"Sprint":["wind","Fırla",100,["Kısa süre çok hızlı koşarsın, yavaşlatmalardan etkilenmezsin.","Run much faster for a short time, immune to slows."],["Kovalayan veya kaçan dövüşçüler.","Fighters who chase or flee."]],
+"Revitalize":["heart","Canlandır",75,["Bir alan oluşturur; içindeki dostlar can yeniler.","Creates a healing zone for allies."],["Takımı iyileştiren destekler.","Healing supports."]],
+"Aegis":["mirror","Kalkan",75,["Kısa süreli büyük bir kalkan kazanırsın.","Gain a big shield for a short time."],["Burst yiyen dövüşçüler ve nişancılar.","Fighters and marksmen who take burst."]],
+"Petrify":["stone","Taşlaşma",90,["Yakındaki rakipleri kısa süre taşa çevirir.","Turns nearby enemies to stone briefly."],["Ortaya dalan dövüşçü ve tanklar.","Fighters and tanks who dive in."]],
+"Purify":["drop","Saflaştırma",90,["Tüm kitle kontrolü etkilerini temizler.","Removes all crowd control effects."],["CC'ye kilitlenen nişancı ve büyücüler.","Marksmen and mages locked by CC."]],
+"Flameshot":["fire","Alev Atışı",50,["Uzaktan ateş topu atar, rakibi geri iter.","Fires a long-range fireball that knocks back."],["Bazı büyücü ve nişancılar; bitirici vuruş.","Some mages and marksmen; finishing poke."]],
+"Arrival":["door","Varış",75,["Dost kule veya minyona ışınlanır.","Teleport to an allied turret or minion."],["Harita dolaşan destek ve dövüşçüler.","Roaming supports and fighters."]],
+"Vengeance":["spikes","İntikam",75,["Kısa süre aldığın hasarı azaltır ve geri yansıtır.","Briefly reduces and reflects damage taken."],["Ön safta duran tank ve dövüşçüler.","Frontline tanks and fighters."]]
+};
+const sname=n=>L==="en"?n:SP[n][1];
+
+/* ================= AMBLEMLER ================= */
+const EM={
+common:["Temel Sıradan Amblem","Basic Common Emblem","#9aa3c7","star",["+275 Can, +22 Uyarlanabilir Saldırı, +12 Hibrit Yenilenme","+275 HP, +22 Adaptive Attack, +12 Hybrid Regen"],["Ormancılar ve kalıba uymayan kahramanlar","Junglers and off-meta heroes"]],
+tank:["Tank Amblemi","Tank Emblem","#5b8def","shield",["+500 Can, +10 Hibrit Savunma, +4 Can Yenilenme","+500 HP, +10 Hybrid Defense, +4 HP Regen"],["Tanklar ve ön saf","Tanks and frontliners"]],
+assassin:["Suikastçı Amblemi","Assassin Emblem","#e05a77","sword",["+14 Uyarlanabilir Nüfuz, +10 Uyarlanabilir Saldırı, +%3 Hareket Hızı","+14 Adaptive Pen, +10 Adaptive Attack, +3% Movement Speed"],["Suikastçılar ve burst büyücüler","Assassins and burst mages"]],
+mage:["Büyücü Amblemi","Mage Emblem","#a678f0","staff",["+30 Büyü Gücü, +%5 Bekleme Süresi Düşürme, +8 Büyü Nüfuzu","+30 Magic Power, +5% CDR, +8 Magic Pen"],["Büyücüler","Mages"]],
+fighter:["Dövüşçü Amblemi","Fighter Emblem","#e58a52","axe",["+%10 Hibrit Can Çalma, +16 Uyarlanabilir Saldırı, +8 Hibrit Savunma","+10% Hybrid Lifesteal, +16 Adaptive Attack, +8 Hybrid Defense"],["Dövüşçüler","Fighters"]],
+support:["Destek Amblemi","Support Emblem","#4fcf9a","cross",["+%12 İyileştirme Etkisi, +%10 Bekleme Süresi Düşürme, +%6 Hareket Hızı","+12% Healing Effect, +10% CDR, +6% Movement Speed"],["Destek ve roam oyuncuları","Supports and roamers"]],
+marksman:["Nişancı Amblemi","Marksman Emblem","#e2bf55","bow",["+%15 Saldırı Hızı, +16 Uyarlanabilir Saldırı, +%10 Uyarlanabilir Nüfuz","+15% Attack Speed, +16 Adaptive Attack, +10% Adaptive Pen"],["Nişancılar","Marksmen"]]
+};
+/* yetenek: [kademe, TR ad, [TR, EN] etki, amblem] */
+const TL={
+"Thrill":[1,"Heyecan",["16 Uyarlanabilir Saldırı kazandırır.","+16 Adaptive Attack"],"common"],
+"Swift":[1,"Sürat",["Ekstra %10 Saldırı Hızı kazandırır.","+10% Attack Speed"],"common"],
+"Vitality":[1,"Yaşam",["Ekstra 225 Maksimum Can kazandırır.","+225 Max HP"],"tank"],
+"Rupture":[1,"Kopma",["5 Uyarlanabilir Nüfuz kazandırır.","+5 Adaptive Penetration"],"assassin"],
+"Inspire":[1,"İlham",["%5 Bekleme Süresi Düşürme ve 2 Mana Yenileme kazandırır.","+5% CDR, +2 Mana Regen"],"mage"],
+"Firmness":[1,"Sıkılık",["Ekstra 8 Fiziksel Savunma ve Büyü Direnci kazandırır.","+8 Physical and Magic Defense"],"fighter"],
+"Agility":[1,"Çeviklik",["Ekstra %4 Hareket Hızı kazandırır.","+4% Movement Speed"],"support"],
+"Fatal":[1,"Ölümcül",["Ekstra %5 Kritik Şansı ve %5 Kritik Hasar kazandırır.","+5% Crit Chance, +5% Crit Damage"],"marksman"],
+"Wilderness Blessing":[2,"Hız Canavarı",["Ormanda ve nehirde ekstra %10 Hareket Hızı; Lord, Kaplumbağa veya rakiple savaşta yarıya düşer.","+10% Movement Speed in jungle and river; halved in fights"],"common"],
+"Seasoned Hunter":[2,"Tecrübeli Avcı",["Lord ve Kaplumbağa'ya verilen hasar %15 artar (normal orman canavarlarında yarısı).","+15% damage to Lord and Turtle"],"common"],
+"Tenacity":[2,"Azim",["Can %50 altına düşünce %5 Hasar Azaltma kazandırır.","+5% damage reduction below 50% HP"],"tank"],
+"Master Assassin":[2,"Usta Suikastçı",["Yakında tek rakip kahraman varken ona verilen hasar %7 artar.","+7% damage when only one enemy hero is nearby"],"assassin"],
+"Bargain Hunter":[2,"Pazarlık Uzmanı",["Ekipmanları %95 fiyatına satın almanı sağlar.","Equipment costs 95% of its price"],"mage"],
+"Festival of Blood":[2,"Kan Festivali",["%6 Beceri Can Çalması; her skor veya asistte +%0,5 (12 yüke kadar).","+6% Spell Vamp, +0.5% per kill/assist (12 stacks)"],"fighter"],
+"Pull Yourself Together":[2,"İstikrar",["Savaş Büyüsü ve aktif ekipmanların bekleme süresi %12 azalır; skor veya asistle %1 daha (8'e kadar).","Battle spell and item active cooldowns -12%, -1% more per kill/assist (up to 8)"],"support"],
+"Weapon Master":[2,"Silah Ustası",["Ekipman, amblem ve becerilerden gelen Fiziksel Saldırı ve Büyü Gücü %8 artar.","+8% physical attack and magic power from items, emblems and skills"],"marksman"],
+"Impure Rage":[3,"Büyük Öfke",["Becerilerle hasar verince hedefin Maksimum Canının %4'ü kadar ekstra hasar ve %2 Mana yenileme.","Skill hits deal bonus damage equal to 4% of target's Max HP and restore 2% Mana"],"common"],
+"Quantum Charge":[3,"Kuantum Yükü",["Temel saldırılar 1,5 sn %30 Hareket Hızı ve 75-180 Can yeniler (10 sn bekleme).","Basic attacks grant 30% speed for 1.5s and restore 75-180 HP (10s CD)"],"common"],
+"War Cry":[3,"Savaş Narası",["Rakip kahramana art arda 3 vuruştan sonra 6 sn boyunca hasar %8 artar.","+8% damage for 6s after 3 consecutive hits on a hero"],"common"],
+"Temporal Reign":[3,"Sabırsız Avcı",["Ulti kullanınca diğer becerilerin bekleme süresi 4 sn boyunca 1,5 kat hızlı azalır.","After using the ultimate, other cooldowns tick 1.5x faster for 4s"],"common"],
+"Concussive Blast":[3,"Sarsıcı Patlama",["Bir sonraki temel saldırıdan sonra yakındaki rakiplere canına oranla alan büyü hasarı (15 sn bekleme).","Next basic attack deals AoE magic damage scaling with Max HP (15s CD)"],"tank"],
+"Killing Spree":[3,"Ölüm Serisi",["Canı %30'un altındaki rakibe vurunca iyileşme ve hız; skor ile yenilenir.","Heal and speed when hitting enemies below 30% HP; resets on kill"],"assassin"],
+"Lethal Ignition":[3,"Sönmeyen Ateş",["5 sn içinde 3 kez Maksimum Canının %7'sinden fazla hasar verince rakibi yakar (15 sn bekleme).","Burns an enemy after 3 hits over 7% Max HP within 5s (15s CD)"],"mage"],
+"Brave Smite":[3,"Cesur Hamle",["Rakip kahramana beceri hasarı verince Maksimum Canının %5'i kadar iyileşirsin (6 sn bekleme).","Heal 5% Max HP on skill damage to heroes (6s CD)"],"fighter"],
+"Focusing Mark":[3,"Odaklanma Noktası",["Hasar verdiğin rakibe dostların %6 fazla hasar verir ve %10 Hareket Hızı kazanır.","Allies deal 6% more damage to your target and gain 10% speed"],"support"],
+"Weakness Finder":[3,"Zayıflık Bulucu",["Temel saldırılar rakibi %50 yavaşlatır ve Saldırı Hızını %30 azaltır (10 sn bekleme).","Basic attacks slow by 50% and cut attack speed by 30% (10s CD)"],"marksman"]
+};
+const tname=n=>L==="en"?n:TL[n][1];
+/* yetenek ikonları (özgün çizim) */
+const TICON={Thrill:"sword",Swift:"wind",Vitality:"heart",Rupture:"spikes",Inspire:"spark",Firmness:"shield",Agility:"boot",Fatal:"skull","Wilderness Blessing":"leaf","Seasoned Hunter":"paw",Tenacity:"armor","Master Assassin":"eye","Bargain Hunter":"crystal","Festival of Blood":"drop","Pull Yourself Together":"hourglass","Weapon Master":"axe","Impure Rage":"flame","Quantum Charge":"bolt","War Cry":"spark","Temporal Reign":"hourglass","Concussive Blast":"stone","Killing Spree":"skull","Lethal Ignition":"fire","Brave Smite":"heart","Focusing Mark":"eye","Weakness Finder":"snow"};
+const TCOL=["","#9aa3c7","#6f7dff","#f2bd4b"];
+const ticon=(n,sz=34)=>tile(G[TICON[n]]||G.star,TCOL[TL[n][0]],"ic",sz);
+
+/* ================= BUILD PROFİLLERİ =================
+ b: 6 item, a: alternatif, s: büyü, e: [amblem, k1, k2, k3] */
+const P={
+ tank:{b:["Warrior Boots","Cursed Helmet","Dominance Ice","Athena's Shield","Guardian Helmet","Immortality"],a:["Radiant Armor","Antique Cuirass","Thunder Belt","Chastise Pauldron","Tough Boots"],s:["Flicker","Vengeance","Petrify"],e:["tank","Vitality","Tenacity","Concussive Blast"]},
+ tankJ:{b:["Tough Boots","Thunder Belt","Brute Force Breastplate","Dominance Ice","Athena's Shield","Immortality"],a:["Cursed Helmet","Oracle","Chastise Pauldron","Antique Cuirass","Guardian Helmet"],s:["Retribution","Flicker"],e:["tank","Vitality","Seasoned Hunter","Concussive Blast"]},
+ roamT:{b:["Tough Boots","Dominance Ice","Antique Cuirass","Athena's Shield","Oracle","Immortality"],a:["Radiant Armor","Guardian Helmet","Chastise Pauldron","Rapid Boots","Thunder Belt","Blade Armor"],s:["Flicker","Vengeance","Petrify"],e:["tank","Vitality","Pull Yourself Together","Focusing Mark"],roam:1},
+ fig:{b:["Warrior Boots","Hunter Strike","War Axe","Brute Force Breastplate","Queen's Wings","Malefic Roar"],a:["Blade of Despair","Endless Battle","Immortality","Sea Halberd","Tough Boots","Athena's Shield"],s:["Petrify","Flicker","Sprint","Vengeance"],e:["fighter","Firmness","Festival of Blood","Brave Smite"]},
+ figAs:{b:["Warrior Boots","Corrosion Scythe","War Axe","Demon Hunter Sword","Queen's Wings","Malefic Roar"],a:["Haas's Claws","Sea Halberd","Brute Force Breastplate","Immortality","Tough Boots","Endless Battle"],s:["Petrify","Inspire","Flicker"],e:["fighter","Swift","Festival of Blood","War Cry"]},
+ mageF:{b:["Tough Boots","Starlium Scythe","Concentrated Energy","Holy Crystal","Divine Glaive","Immortality"],a:["Brute Force Breastplate","Queen's Wings","Athena's Shield","Arcane Boots","Clock of Destiny"],s:["Petrify","Flicker","Retribution"],e:["fighter","Rupture","Festival of Blood","Brave Smite"]},
+ asP:{b:["Tough Boots","Hunter Strike","Blade of the Heptaseas","Blade of Despair","Malefic Roar","Immortality"],a:["Sky Piercer","Great Dragon Spear","War Axe","Rose Gold Meteor","Wind of Nature","Sea Halberd"],s:["Retribution","Flicker","Execute"],e:["assassin","Rupture","Seasoned Hunter","Killing Spree"]},
+ asM:{b:["Arcane Boots","Starlium Scythe","Lightning Truncheon","Holy Crystal","Divine Glaive","Winter Truncheon"],a:["Blood Wings","Genius Wand","Immortality","Tough Boots","Glowing Wand","Sky Piercer"],s:["Retribution","Flicker"],e:["assassin","Rupture","Seasoned Hunter","Lethal Ignition"]},
+ mage:{b:["Arcane Boots","Enchanted Talisman","Lightning Truncheon","Holy Crystal","Divine Glaive","Blood Wings"],a:["Genius Wand","Glowing Wand","Wishing Lantern","Ice Queen Wand","Winter Truncheon","Immortality","Magic Shoes"],s:["Flicker","Purify","Flameshot"],e:["mage","Inspire","Bargain Hunter","Lethal Ignition"]},
+ mageT:{b:["Tough Boots","Clock of Destiny","Concentrated Energy","Glowing Wand","Athena's Shield","Immortality"],a:["Holy Crystal","Divine Glaive","Oracle","Brute Force Breastplate","Radiant Armor"],s:["Flicker","Petrify","Retribution"],e:["mage","Inspire","Festival of Blood","Impure Rage"]},
+ mkCrit:{b:["Swift Boots","Windtalker","Berserker's Fury","Great Dragon Spear","Blade of Despair","Malefic Gun"],a:["Wind of Nature","Rose Gold Meteor","Haas's Claws","Immortality","Sea Halberd","Sky Piercer"],s:["Flicker","Purify","Inspire"],e:["marksman","Fatal","Weapon Master","Weakness Finder"]},
+ mkAs:{b:["Swift Boots","Corrosion Scythe","Demon Hunter Sword","Haas's Claws","Malefic Gun","Wind of Nature"],a:["Windtalker","Golden Staff","Berserker's Fury","Rose Gold Meteor","Immortality","Sea Halberd"],s:["Flicker","Inspire","Purify"],e:["marksman","Swift","Weapon Master","Weakness Finder"]},
+ mkKarrie:{b:["Swift Boots","Demon Hunter Sword","Corrosion Scythe","Golden Staff","Malefic Gun","Wind of Nature"],a:["Haas's Claws","Rose Gold Meteor","Immortality","Sea Halberd"],s:["Flicker","Inspire","Purify"],e:["marksman","Swift","Weapon Master","Weakness Finder"]},
+ mkMag:{b:["Arcane Boots","Feather of Heaven","Genius Wand","Holy Crystal","Divine Glaive","Blood Wings"],a:["Glowing Wand","Concentrated Energy","Winter Truncheon","Immortality","Wishing Lantern"],s:["Flicker","Purify","Inspire"],e:["marksman","Swift","Weapon Master","Quantum Charge"]},
+ sup:{b:["Magic Shoes","Flask of the Oasis","Fleeting Time","Dominance Ice","Athena's Shield","Immortality"],a:["Enchanted Talisman","Glowing Wand","Oracle","Winter Truncheon","Antique Cuirass","Rapid Boots"],s:["Flicker","Revitalize","Purify"],e:["support","Agility","Pull Yourself Together","Focusing Mark"],roam:1}
+};
+
+/* ================= BASİT COUNTER TABLOSU =================
+ tehdit → senin rolüne göre itemlar */
+const THREATS={
+ tank:["Çok tank","Many tanks","t",{t:["Thunder Belt","Brute Force Breastplate"],f:["Malefic Roar","Demon Hunter Sword","Hunter Strike"],a:["Malefic Roar","Hunter Strike"],m:["Divine Glaive","Genius Wand","Wishing Lantern","Glowing Wand"],x:["Demon Hunter Sword","Malefic Gun","Corrosion Scythe"],s:["Glowing Wand","Dominance Ice"]},["Penetrasyon ve can yüzdesine göre hasar yapan itemlar tankı eritir.","Penetration and %HP damage melt tanks."]],
+ mage:["Çok büyücü","Many mages","m",{t:["Athena's Shield","Radiant Armor","Tough Boots"],f:["Athena's Shield","Queen's Wings","Tough Boots"],a:["Rose Gold Meteor","Tough Boots"],m:["Winter Truncheon","Tough Boots","Athena's Shield"],x:["Rose Gold Meteor","Athena's Shield","Tough Boots"],s:["Athena's Shield","Tough Boots","Oracle"]},["Büyü savunması ve ani büyü hasarına karşı kalkan.","Magic defense and anti-magic shields."]],
+ assassin:["Çok suikastçı","Many assassins","a",{t:["Antique Cuirass","Brute Force Breastplate","Warrior Boots"],f:["Queen's Wings","Rose Gold Meteor","Warrior Boots"],a:["Wind of Nature","Immortality"],m:["Winter Truncheon","Immortality"],x:["Wind of Nature","Immortality","Rose Gold Meteor"],s:["Winter Truncheon","Antique Cuirass"]},["Tek komboda ölmemek için dokunulmazlık ve canlanma itemları.","Invulnerability and revive items so you don't die to one combo."]],
+ marksman:["Çok nişancı","Many marksmen","x",{t:["Chastise Pauldron","Blade Armor","Warrior Boots"],f:["Chastise Pauldron","Warrior Boots","Antique Cuirass"],a:["Wind of Nature","Warrior Boots"],m:["Winter Truncheon","Antique Cuirass"],x:["Wind of Nature","Warrior Boots"],s:["Dominance Ice","Antique Cuirass"]},["Saldırı hızını düşür, fiziksel vuruşları azalt.","Lower attack speed and reduce physical hits."]],
+ fighter:["Çok dövüşçü","Many fighters","f",{t:["Antique Cuirass","Dominance Ice","Warrior Boots"],f:["Sea Halberd","Antique Cuirass"],a:["Sea Halberd","Malefic Roar"],m:["Glowing Wand","Winter Truncheon"],x:["Sea Halberd","Wind of Nature"],s:["Dominance Ice","Antique Cuirass"]},["Fiziksel savunma ve dövüşçülerin can çalmasını kesen itemlar.","Physical defense and items that cut fighters' lifesteal."]],
+ heal:["Çok iyileşme","Lots of healing","s",{t:["Dominance Ice"],f:["Sea Halberd"],a:["Sea Halberd"],m:["Glowing Wand"],x:["Sea Halberd"],s:["Dominance Ice","Glowing Wand"]},["İyileşmeyi azaltan (anti-heal) itemlar. Takımda en az bir kişi mutlaka almalı.","Anti-heal items. At least one teammate should buy one."]],
+ cc:["Çok CC (sersemletme)","Lots of CC","cc",{t:["Tough Boots"],f:["Tough Boots"],a:["Tough Boots"],m:["Tough Boots","Winter Truncheon"],x:["Tough Boots"],s:["Tough Boots"]},["CC süresini kısalt. Büyü olarak Saflaştırma (Purify) al.","Shorten CC. Take Purify as your battle spell."]]
+};
+
+/* ================= YARDIMCI ================= */
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const ROLEICON={t:G.shield,f:G.axe,a:G.sword,m:G.staff,x:G.bow,s:G.cross};
+const RN=r=>X(ROLES[r]);
+/* hero'ya özel arma çizimleri (özgün, genel silah/tarz sembolleri) */
+const CREST={
+ "Layla":'M3 15l12-6 2.5 4.5-12 6zM15 9l3-1.5 1.5 3-2.5 1.5M6 20.5a2.5 2.5 0 105 0 2.5 2.5 0 00-5 0M19 6l2-2M20 9h2.5M17 4.5V2',
+ "Fanny":'M3 21c5-1 7-4 9-8s4-7 8-9M20 4l-1 4M20 4l-4 1M16 5c0 2 1 3 3 3M6 14l-3 1 1-3M9 19l2 2',
+ "Tigreal":'M8 3l6 2.2v5.3c0 4.3-2.7 7.5-6 8.5-3.3-1-6-4.2-6-8.5V5.2zM8 7v8M5 10h6M15 13.5l6 6M18.5 10.5l4 4-2.5 2.5-4-4z',
+ "Miya":'M5 3c7 3 7 15 0 18M5 3v18M2.5 12h12.5l-2.5-2.5M15 12l-2.5 2.5M18 3.5a4.5 4.5 0 104 6.5 3.6 3.6 0 01-4-6.5z',
+ "Gusion":'M4 4l9 9M20 4l-9 9M3 3l3.5 1L4 6.5zM21 3l-3.5 1L20 6.5zM9 15l-4 4M15 15l4 4M7.5 13.5l3 3M16.5 13.5l-3 3',
+ "Eudora":'M13 2L6 13h5.5l-1.5 9 7.5-11.5H12zM19 3.5l1.5 2M21.5 8.5H19M4 4l1.5 1.5M3 10h2'
+};
+function avatar(h,size=64){
+ const c=RCOL[h.r[0]];
+ if(CREST[h.n])return `<svg class="av" width="${size}" height="${size}" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 3l29 10v20c0 19-13 31-29 36C20 64 7 52 7 33V13z" fill="#161c33" stroke="${c}" stroke-width="2.2"/><path d="M36 9l23 8v16c0 15-10 25-23 29C23 58 13 48 13 33V17z" fill="none" stroke="${c}" stroke-opacity=".3"/><g transform="translate(19 17) scale(1.42)" style="color:#eceefa">${svgG(CREST[h.n],1.5)}</g></svg>`;
+ const ini=h.n.replace(/[^A-Za-z ]/g," ").split(" ").filter(Boolean).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+ return `<svg class="av" width="${size}" height="${size}" viewBox="0 0 72 72" aria-hidden="true"><path d="M36 3l29 10v20c0 19-13 31-29 36C20 64 7 52 7 33V13z" fill="#161c33" stroke="${c}" stroke-width="2.2"/><path d="M36 9l23 8v16c0 15-10 25-23 29C23 58 13 48 13 33V17z" fill="none" stroke="${c}" stroke-opacity=".3"/><text x="36" y="40" text-anchor="middle" font-size="${ini.length>1?20:24}" font-weight="800" fill="#eceefa" font-family="system-ui,sans-serif" letter-spacing="1">${ini}</text><g transform="translate(29 45) scale(.6)" style="color:${c}">${svgG(ROLEICON[h.r[0]],2)}</g></svg>`;
+}
+const esc=s=>s.replace(/"/g,"&quot;");
+const dmgName=d=>T(d==="p"?"phys":d==="m"?"mag":"mix");
+
+/* ================= DİL UYGULA ================= */
+function applyLang(){
+ document.documentElement.lang=L;
+ $$("[data-i]").forEach(e=>e.textContent=T(e.dataset.i));
+ $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+ $("#q").placeholder=T("search");$("#q3").placeholder=T("isearch");
+ document.title=L==="en"?"MLBB Guide – Heroes, Items & Counters":"MLBB Rehberi – Heroes, Itemlar ve Counter Analizi";
+ drawChips();drawGrid();drawCounter();drawItems();drawSpells();drawEmblems();drawReport();drawExtras();if(!$("#instBtn").hidden)$("#instBtn").textContent=T("inst");
+ if(cur)openHero(cur);
+}
+function setLang(l){L=l;try{localStorage.setItem("mlbbLang",l)}catch(e){}applyLang()}
+$$(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$$("#wel [data-w]").forEach(b=>b.onclick=()=>{$("#wel").classList.remove("on");setLang(b.dataset.w)});
+let curTab="heroes";
+function goTab(t){
+ curTab=t;
+ $$("#tabs button").forEach(x=>x.classList.toggle("on",x.dataset.t===t));
+ $$("main section").forEach(s=>s.classList.toggle("on",s.id===t));
+ const main4=["heroes","draft","sim","quiz"];
+ $$("#bnav button").forEach(x=>x.classList.toggle("on",x.dataset.t===t||(x.dataset.t==="more"&&!main4.includes(t))));
+ $("#msheet").classList.remove("on");
+ window.scrollTo(0,0);
+}
+$$("#tabs button").forEach(b=>b.onclick=()=>goTab(b.dataset.t));
+const MORE=[["compare","⚖️","tK"],["counter","🛡️","tC"],["items","🗡️","tI"],["spells","✨","tS"],["emblems","🏅","tE"],["guide","📘","tG"],["report","📝","tR"]];
+function drawSheet(){$("#sgrid").innerHTML=MORE.map(([t,e,k])=>`<button data-t="${t}" class="${curTab===t?"on":""}"><span class="e">${e}</span>${T(k)}</button>`).join("");$$("#sgrid button").forEach(b=>b.onclick=()=>goTab(b.dataset.t))}
+$$("#bnav button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="more"){drawSheet();$("#msheet").classList.add("on")}else goTab(b.dataset.t)});
+$("#msheet").onclick=e=>{if(e.target.id==="msheet")$("#msheet").classList.remove("on")};
+
+/* ================= HEROES ================= */
+let roleF="";
+function drawChips(){
+ const all=[["",T("all"),""],["*",T("fav"),G.star],...Object.keys(ROLES).map(k=>[k,RN(k),ROLEICON[k]])];
+ $("#rolechips").innerHTML=all.map(([k,l,ic])=>`<button class="chip ${roleF===k?"on":""}" data-k="${k}">${ic?`<svg viewBox="0 0 24 24">${svgG(ic,2)}</svg>`:""}${l}</button>`).join("");
+ $$("#rolechips .chip").forEach(c=>c.onclick=()=>{roleF=c.dataset.k;drawChips();drawGrid()});
+}
+function drawGrid(){
+ const q=$("#q").value.trim().toLowerCase();
+ const list=H.filter(h=>(!roleF||(roleF==="*"?FAV.has(h.n):h.r.includes(roleF)))&&(!q||h.n.toLowerCase().includes(q)));
+ $("#cnt").textContent=list.length+" "+T("heroes");
+ $("#grid").innerHTML=(roleF==="*"&&!list.length?`<div class="empty" style="grid-column:1/-1">${L==="en"?"No favorites yet. Tap the star on a hero card.":"Henüz favori yok. Kahraman kartındaki yıldıza dokun."}</div>`:"")+list.map(h=>`<div class="h" data-n="${esc(h.n)}"><button class="fv" data-f="${esc(h.n)}" aria-label="★">${starSvg(FAV.has(h.n))}</button>${h.nw?`<span class="new">${T("soon")}</span>`:""}${avatar(h)}<div class="n">${h.n}</div><div class="r">${h.r.map(RN).join(" · ")}</div></div>`).join("");
+ $$("#grid .h").forEach(c=>c.onclick=e=>{const f=e.target.closest(".fv");if(f){e.stopPropagation();toggleFav(f.dataset.f);return}openHero(c.dataset.n)});
+}
+$("#q").oninput=drawGrid;
+
+const price=n=>META[n]?META[n][1]:0;
+const gtag=n=>META[n]&&L!=="en"?META[n][0]:"";
+function bslot(n,i){return `<div class="bs" data-it="${esc(n)}">${i?`<i>${i}</i>`:""}${iicon(n,60)}<b>${iname(n)}</b><span class="pr">${price(n)}</span></div>`}
+function itemTipHTML(n){const it=IT[n];return `<b>${iname(n)}</b>${L!=="en"?` <span style="color:var(--mu);font-size:12px">(${n})</span>`:""} <span class="pr2">💰 ${price(n)}</span>${gtag(n)?`<br><span style="color:var(--gold)">${gtag(n)}</span>`:""}<br>${X(it[3])}<br><span style="color:var(--mu)">${T("when")}: ${X(it[4])}</span>`}
+function showTip(n){
+ const t=$("#tip");if(!t||!IT[n])return;
+ $$("#mb .bs").forEach(b=>b.style.opacity=b.dataset.it===n?1:.55);
+ t.style.display="block";t.innerHTML=itemTipHTML(n);
+}
+/* bir hero'ya karşı hangi tehditler geçerli */
+function threatsOf(h){
+ const map={t:"tank",m:"mage",a:"assassin",x:"marksman",f:"fighter"};
+ const out=[];if(map[h.r[0]])out.push(map[h.r[0]]);
+ if(h.t.includes("heal")||h.t.includes("heala"))out.push("heal");
+ if(h.t.includes("cc"))out.push("cc");
+ return [...new Set(out)];
+}
+let cur=null;
+function openHero(name){
+ cur=name;
+ const h=H.find(x=>x.n===name),p=P[h.p];
+ const em=EM[p.e[0]];
+ const spells=p.s.map(s=>`<div class="mini">${tile(G[SP[s][0]],"#f2bd4b","ic",46)}<div><b>${sname(s)}</b><small>${X(SP[s][3])}</small></div></div>`).join("");
+ const thr=threatsOf(h);
+ $("#mb").innerHTML=`
+ <div class="hero-top">${avatar(h,88)}<div><h2>${h.n}</h2><div class="meta">${h.r.map(RN).join(" · ")} &nbsp;|&nbsp; ${T("dmg")}: ${dmgName(h.d)}</div>${h.nw?`<div class="meta" style="color:var(--gold)">${T("soonNote")}</div>`:""}<button class="fvb" id="mfav">${starSvg(FAV.has(h.n))}${FAV.has(h.n)?(L==="en"?"In favorites":"Favorilerde"):(L==="en"?"Add to favorites":"Favorilere ekle")}</button> <button class="fvb" id="mcmp">⚖️ ${T("tK")}</button></div></div>
+ <div class="bd">
+  <div class="sec"><h4>${T("build")} <span class="tot">${T("total")}: 💰 ${p.b.reduce((a,n)=>a+price(n),0).toLocaleString("tr-TR")}</span></h4><div class="build">${p.b.map((n,i)=>bslot(n,i+1)).join("")}</div><div id="tip"></div><p class="meta">${T("tap")}</p></div>
+  <div class="sec"><h4>${T("alt")}</h4><div class="alt">${p.a.map(n=>bslot(n)).join("")}</div>${p.roam?`<p class="meta" style="margin-top:10px">${T("roam")}</p>`:""}</div>
+  <div class="sec duo">
+   <div><h4>${T("emb")}</h4><div class="mini">${tile(G[em[3]],em[2],"ic",46)}<div><b>${X(em)}</b><small>${X(em[4])}</small></div></div>
+    <div class="tal">${p.e.slice(1).map((t,i)=>`<div class="trow">${ticon(t,34)}<div><i>${i+1}</i>${tname(t)}${L!=="en"?` <span style="color:var(--mu);font-size:11px">(${t})</span>`:""} <span style="color:var(--mu)">— ${X(TL[t][2])}</span></div></div>`).join("")}</div></div>
+   <div><h4>${T("spell")}</h4><div style="display:grid;gap:8px">${spells}</div></div>
+  </div>
+  <div class="sec"><h4>${T("vs")}</h4><div class="vs">${thr.map(k=>{const th=THREATS[k];const items=[...new Set(Object.values(th[3]).flat())].slice(0,5);return `<div class="row"><b>${X(th)}</b><div class="irow">${items.map(n=>`<div class="ii bs" data-it="${esc(n)}">${iicon(n,42)}<b>${iname(n)}</b></div>`).join("")}</div></div>`}).join("")}</div></div>
+ </div>`;
+ $$("#mb .bs").forEach(b=>b.onclick=()=>showTip(b.dataset.it));
+ $("#mfav").onclick=()=>toggleFav(name);
+ $("#mcmp").onclick=()=>{cA=name;if(cB===name)cB="";closeMd();goTab("compare");drawCompare()};
+ $("#md").classList.add("on");
+}
+const closeMd=()=>{$("#md").classList.remove("on");cur=null};
+$("#mx").onclick=closeMd;
+$("#md").onclick=e=>{if(e.target.id==="md")closeMd()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMd()});
+
+/* ================= COUNTER ================= */
+let myR="",thSel=[];
+function drawCounter(){
+ $("#myrole").innerHTML=Object.keys(ROLES).map(k=>`<button class="chip ${myR===k?"on":""}" data-k="${k}"><svg viewBox="0 0 24 24">${svgG(ROLEICON[k],2)}</svg>${RN(k)}</button>`).join("");
+ $$("#myrole .chip").forEach(c=>c.onclick=()=>{myR=myR===c.dataset.k?"":c.dataset.k;drawCounter()});
+ $("#threats").innerHTML=Object.keys(THREATS).map(k=>`<button class="chip ${thSel.includes(k)?"on":""}" data-k="${k}">${X(THREATS[k])}</button>`).join("");
+ $$("#threats .chip").forEach(c=>c.onclick=()=>{const k=c.dataset.k;thSel=thSel.includes(k)?thSel.filter(x=>x!==k):[...thSel,k];drawCounter()});
+ const R=$("#cres");
+ if(!myR||!thSel.length){R.innerHTML=`<div class="empty">${T("pick")}</div>`;return}
+ R.innerHTML=thSel.map(k=>{const th=THREATS[k],items=th[3][myR]||[];
+  return `<div class="rc"><h4>${X(th)} → ${RN(myR)}</h4><p>${X(th[4])}</p><div class="irow">${items.map(n=>`<div class="ii" data-it="${esc(n)}">${iicon(n,56)}<b>${iname(n)}</b><small>${gtag(n)||X(IT[n][3]).split(";")[0]}</small></div>`).join("")}</div></div>`}).join("");
+}
+
+/* ================= ITEM / BÜYÜ / AMBLEM ================= */
+let icat="";
+function drawItems(){
+ $("#itchips").innerHTML=[["",T("all")],...Object.keys(CAT).map(k=>[k,X(CAT[k])])].map(([k,l])=>`<button class="chip ${icat===k?"on":""}" data-c="${k}">${l}</button>`).join("");
+ $$("#itchips .chip").forEach(b=>b.onclick=()=>{icat=b.dataset.c;drawItems()});
+ const q=$("#q3").value.trim().toLowerCase();
+ $("#ig").innerHTML=Object.entries(IT).filter(([n,v])=>(!icat||v[0]===icat)&&(!q||n.toLowerCase().includes(q)||v[2].toLowerCase().includes(q))).map(([n,v])=>`<div class="it">${iicon(n,56)}<div><b>${iname(n)}</b>${L!=="en"?`<span class="en">EN: ${n}</span>`:""}${gtag(n)?`<span class="gt">${gtag(n)}</span>`:""}<span class="cat" style="color:${CAT[v[0]][2]};border-color:${CAT[v[0]][2]}">${X(CAT[v[0]])}</span><p>${X(v[3])}</p><p style="color:var(--tx)">${T("when")}: ${X(v[4])}</p><p class="pr2">💰 ${price(n)}</p></div></div>`).join("");
+}
+$("#q3").oninput=drawItems;
+function drawSpells(){
+ $("#sg").innerHTML=Object.entries(SP).map(([n,v])=>`<div class="it" style="cursor:default">${tile(G[v[0]],"#f2bd4b","ic",56)}<div><b>${sname(n)}</b>${L!=="en"?`<span class="en">EN: ${n}</span>`:""}<p>${X(v[3])}</p><p style="color:var(--tx)">${T("bestFor")}: ${X(v[4])}</p><p>${T("cd")}: ~${v[2]} sn</p></div></div>`).join("");
+}
+function drawEmblems(){
+ $("#eg").innerHTML=Object.entries(EM).map(([k,e])=>`<div class="em"><div class="hdr">${tile(G[e[3]],e[2],"ic",50)}<div><b>${X(e)}</b>${L!=="en"?`<span class="en" style="color:var(--mu);font-size:11.5px">${e[1]}</span>`:""}</div></div><div class="base">${X(e[4])}</div><div class="tl">${Object.entries(TL).filter(([n,t])=>t[3]===k).sort((a,b)=>a[1][0]-b[1][0]).map(([n,t])=>`<div class="trow">${ticon(n,40)}<div><i>${T("tier")} ${t[0]}</i>${tname(n)}${L!=="en"?` <span style="color:var(--mu);font-size:11px">(${n})</span>`:""}<small>${X(t[2])}</small></div></div>`).join("")}</div><div class="who">${T("bestFor")}: ${X(e[5])}</div></div>`).join("");
+}
+
+
+/* ================= YENİ ÖZELLİKLER: METİNLER ================= */
+Object.assign(UI.tr,{
+more:"Daha Fazla",
+tD:"Draft",tB:"Build",tQ:"Bana Göre",tK:"Karşılaştır",tG:"Rehber",clear:"Temizle",fav:"Favoriler",pickHero:"Kahraman seç",
+dT:"Draft Asistanı",dP:"Maç başında iki takımın seçimlerini gir. Takımında neyin eksik olduğunu ve hangi kahramanı almanın mantıklı olduğunu söyleyelim.",dMe:"Senin takımın",dEn:"Rakip takım",dAdd:"Ekle",
+dLanes:"Koridor dağılımı",dWarn:"Takımının durumu",dEnemy:"Rakip takım ne yapıyor?",dSug:"Önerilen seçimler",dEmpty:"Başlamak için iki takımdan birine kahraman ekle.",dFull:"Takımın tamam! Aşağıdaki uyarılara göre build'lerini ayarla.",
+wNoTank:"Ön saf yok: hasarı karşılayacak bir tank veya dayanıklı dövüşçü al.",wPhys:"Takımın neredeyse tamamen fiziksel hasar veriyor; rakip zırh alınca hasarın düşer. Bir büyücü düşün.",wMag:"Takımın neredeyse tamamen büyü hasarı veriyor; rakip büyü direnci alınca hasarın düşer. Fiziksel hasarcı düşün.",wNoCC:"Kitle kontrolü (sersemletme) çok az; kaçan rakipleri yakalamakta zorlanırsın.",wDup:"aynı koridorda iki kişi var",wGood:"Takım dengeli görünüyor.",wHeal:"Takımda iyileştirici yok; uzun savaşlarda zorlanabilirsin.",
+eTank:"Çok dayanıklı: penetrasyon ve can yüzdesi hasarı al.",eMag:"Büyü ağırlıklı: büyü direnci ve Valkür'ün Kalkanı işe yarar.",ePhys:"Fiziksel ağırlıklı: Antik Zırh ve Savaşçı Botu işe yarar.",eAs:"Suikastçı var: arka saftakiler Kış Tacı / Doğa Rüzgârı düşünsün.",eHeal:"İyileşme fazla: takımdan en az biri iyileşme azaltıcı ekipman almalı.",eCC:"Çok kontrol: Direnç Botu ve Saflaştırma büyüsü al.",eMob:"Çok hareketliler: kontrol yeteneği olan kahramanlar seç.",
+rFill:"Eksik koridoru doldurur",rMag:"Takıma büyü hasarı katar",rPhys:"Takıma fiziksel hasar katar",rTank:"Ön safı üstlenir",rCC:"Kontrol yeteneği var",rVsTank:"Dayanıklı rakiplere karşı iyi",rVsAs:"Suikastçılara karşı takımı korur",rVsMob:"Hareketli rakipleri yakalar",rVsX:"Rakip nişancılara dalabilir",rVsHeal:"Burst ile iyileşmeyi geçer",
+bT:"Build Simülatörü",bP:"Kendi 6'lı build'ini kur. Toplam maliyeti görelim, hatalı seçimleri uyaralım.",bLoad:"Önerilen build'i yükle",bCopy:"Build'i kopyala",bCopied:"Panoya kopyalandı!",bCopyErr:"Kopyalanamadı.",bCheck:"Build kontrolü",bNoHero:"Kahraman seçilmedi",bSlot:"Ekipman ekle",
+bBoots2:"Birden fazla bot var; oyunda tek bot taşıyabilirsin.",bBoots0:"Bot yok; erken oyunda bir bot almak hareket için önemli.",bDup:"aynı ekipmandan iki tane var; eşsiz pasifleri birikmez.",bPhysOnMag:"Bu kahraman büyü hasarı veriyor ama build'de fiziksel saldırı ekipmanları var.",bMagOnPhys:"Bu kahraman fiziksel hasar veriyor ama build'de büyü ekipmanları var.",bNoDef:"Hiç savunma ekipmanı yok; geç oyunda Ölümsüzlük veya Kış Tacı / Doğa Rüzgârı düşün.",bTankDmg:"Tank için fazla saldırı ekipmanı var; takım savaşlarında çabuk düşebilirsin.",bOk:"Build mantıklı görünüyor.",bEmpty:"Ekipman ekleyerek başla.",
+qT:"Hangi Kahraman Bana Göre?",qP:"7 kısa soruyu cevapla, oyun tarzına en uygun kahramanları önerelim.",qOf:"Soru",qAgain:"Testi tekrar çöz",qRes:"Senin tarzın:",qPick:"Sana önerdiğimiz kahramanlar",qTap:"Bir kahramana dokun, build'ini gör.",
+kT:"Kahraman Karşılaştır",kP:"İki kahramanı yan yana koy: rolleri, build'leri ve birbirlerine karşı ne alınacağı.",kRole:"Rol",kLane:"Koridor",kDmg:"Hasar",kTags:"Özellik",kBuild:"Build",kEmb:"Amblem",kSp:"Büyü",kCost:"Build maliyeti",kVs:"Karşısında ne alınır",kPick:"İki kahraman seç.",
+gT:"Yeni Başlayan Rehberi",gP:"Mobile Legends'a yeni başladıysan bilmen gereken her şey, adım adım."
+});
+Object.assign(UI.en,{
+more:"More",
+tD:"Draft",tB:"Build",tQ:"Hero Quiz",tK:"Compare",tG:"Guide",clear:"Clear",fav:"Favorites",pickHero:"Pick a hero",
+dT:"Draft Assistant",dP:"Enter both teams' picks. We'll show what your team is missing and which hero makes sense to pick.",dMe:"Your team",dEn:"Enemy team",dAdd:"Add",
+dLanes:"Lane coverage",dWarn:"Your team",dEnemy:"What is the enemy doing?",dSug:"Suggested picks",dEmpty:"Add a hero to either team to start.",dFull:"Your team is complete! Adjust builds using the notes below.",
+wNoTank:"No frontline: pick a tank or a durable fighter.",wPhys:"Almost all physical damage; enemies stacking armor will shut you down. Consider a mage.",wMag:"Almost all magic damage; enemies stacking magic defense will shut you down. Consider a physical carry.",wNoCC:"Very little crowd control; catching slippery enemies will be hard.",wDup:"two players in the same lane",wGood:"Your team looks balanced.",wHeal:"No healer; long fights may be tough.",
+eTank:"Very durable: buy penetration and %HP damage.",eMag:"Magic heavy: magic defense and Athena's Shield help.",ePhys:"Physical heavy: Antique Cuirass and Warrior Boots help.",eAs:"Assassins: backliners should consider Winter Truncheon / Wind of Nature.",eHeal:"Lots of healing: at least one of you needs anti-heal.",eCC:"Heavy CC: take Tough Boots and Purify.",eMob:"Very mobile: pick heroes with crowd control.",
+rFill:"Fills a missing lane",rMag:"Adds magic damage",rPhys:"Adds physical damage",rTank:"Takes the frontline",rCC:"Has crowd control",rVsTank:"Good vs durable enemies",rVsAs:"Protects the team from assassins",rVsMob:"Catches mobile enemies",rVsX:"Can dive enemy marksmen",rVsHeal:"Bursts through healing",
+bT:"Build Simulator",bP:"Make your own 6-item build. See the total cost and get warnings about bad picks.",bLoad:"Load suggested build",bCopy:"Copy build",bCopied:"Copied to clipboard!",bCopyErr:"Could not copy.",bCheck:"Build check",bNoHero:"No hero selected",bSlot:"Add item",
+bBoots2:"More than one pair of boots; you can only carry one.",bBoots0:"No boots; early boots matter for movement.",bDup:"is in the build twice; unique passives don't stack.",bPhysOnMag:"This hero deals magic damage but the build has physical attack items.",bMagOnPhys:"This hero deals physical damage but the build has magic items.",bNoDef:"No defensive item; consider Immortality or Winter Truncheon / Wind of Nature late.",bTankDmg:"Too many damage items for a tank; you may fall quickly in teamfights.",bOk:"The build looks sensible.",bEmpty:"Start by adding items.",
+qT:"Which Hero Suits Me?",qP:"Answer 7 short questions and we'll suggest heroes that fit your style.",qOf:"Question",qAgain:"Take the quiz again",qRes:"Your style:",qPick:"Heroes we suggest",qTap:"Tap a hero to see its build.",
+kT:"Compare Heroes",kP:"Put two heroes side by side: roles, builds and what to buy against each other.",kRole:"Role",kLane:"Lane",kDmg:"Damage",kTags:"Traits",kBuild:"Build",kEmb:"Emblem",kSp:"Spell",kCost:"Build cost",kVs:"Buy against it",kPick:"Pick two heroes.",
+gT:"Beginner's Guide",gP:"Everything you need to know if you're new to Mobile Legends, step by step."
+});
+
+const TAGS={heal:["Can çalma / iyileşme","Lifesteal / self-heal"],aspd:["Saldırı hızı odaklı","Attack-speed based"],burst:["Ani yüksek hasar","Burst damage"],cc:["Kitle kontrolü","Crowd control"],mob:["Çok hareketli","High mobility"],tank:["Çok dayanıklı","Very durable"],shield:["Kalkan","Shields"],heala:["Takımı iyileştirir","Team healing"]};
+/* ================= ORTAK: KORİDOR, FAVORİ, KAHRAMAN SEÇİCİ ================= */
+const LANE={tank:"roam",tankJ:"jungle",roamT:"roam",fig:"exp",figAs:"exp",mageF:"exp",asP:"jungle",asM:"jungle",mage:"mid",mageT:"exp",mkCrit:"gold",mkAs:"gold",mkKarrie:"gold",mkMag:"gold",sup:"roam"};
+const LANES={exp:["EXP Koridoru","EXP Lane"],mid:["Orta Koridor","Mid Lane"],gold:["Altın Koridoru","Gold Lane"],jungle:["Orman","Jungle"],roam:["Dolaşım","Roam"]};
+const laneOf=h=>LANE[h.p];
+const HB=n=>H.find(h=>h.n===n);
+
+let FAV=new Set();try{FAV=new Set(JSON.parse(localStorage.getItem("mlbbFav")||"[]"))}catch(e){}
+function toggleFav(n){FAV.has(n)?FAV.delete(n):FAV.add(n);try{localStorage.setItem("mlbbFav",JSON.stringify([...FAV]))}catch(e){}drawGrid();if(cur)openHero(cur)}
+const starSvg=on=>`<svg viewBox="0 0 24 24" width="18" height="18"><path d="${G.star}" fill="${on?"#f2bd4b":"none"}" stroke="${on?"#f2bd4b":"#959cc4"}" stroke-width="1.7" stroke-linejoin="round"/></svg>`;
+
+let pkCb=null,pkEx=[],pkRole="";
+function pickHero(cb,exclude=[]){pkCb=cb;pkEx=exclude;pkRole="";$("#pkq").value="";drawPk();$("#pk").classList.add("on");setTimeout(()=>$("#pkq").focus(),50)}
+function drawPk(){
+ $("#pkt").textContent=T("pickHero");$("#pkq").placeholder=T("search");
+ $("#pkr").innerHTML=[["",T("all")],...(FAV.size?[["*","★ "+T("fav")]]:[]),...Object.keys(ROLES).map(k=>[k,RN(k)])].map(([k,l])=>`<button class="chip ${pkRole===k?"on":""}" data-k="${k}">${l}</button>`).join("");
+ $$("#pkr .chip").forEach(c=>c.onclick=()=>{pkRole=c.dataset.k;drawPk()});
+ const q=$("#pkq").value.trim().toLowerCase();
+ $("#pkg").innerHTML=H.filter(h=>!pkEx.includes(h.n)&&(!pkRole||(pkRole==="*"?FAV.has(h.n):h.r.includes(pkRole)))&&(!q||h.n.toLowerCase().includes(q))).map(h=>`<button data-n="${esc(h.n)}">${avatar(h,48)}<span>${h.n}</span></button>`).join("");
+ $$("#pkg button").forEach(b=>b.onclick=()=>{const cb=pkCb;$("#pk").classList.remove("on");cb&&cb(b.dataset.n)});
+}
+$("#pkq").oninput=drawPk;
+$("#pkx").onclick=()=>$("#pk").classList.remove("on");
+$("#pk").onclick=e=>{if(e.target.id==="pk")$("#pk").classList.remove("on")};
+function heroBtn(el,name,cb,exclude){
+ const h=name&&HB(name);
+ el.innerHTML=h?`${avatar(h,44)}<div><b>${h.n}</b><div class="meta" style="margin:0">${h.r.map(RN).join(" · ")}</div></div>`:`<div style="width:44px;height:44px;border:1px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--mu);font-size:22px">+</div><b style="color:var(--mu)">${T("pickHero")}</b>`;
+ el.onclick=()=>pickHero(cb,exclude||[]);
+}
+
+/* ================= DRAFT ASİSTANI ================= */
+let DA=[],DB2=[];
+function dSlots(el,arr,side){
+ let s="";
+ for(let i=0;i<5;i++){const h=arr[i]&&HB(arr[i]);
+  s+=h?`<div class="ds f" data-i="${i}"><span class="rm">×</span>${avatar(h,46)}<span>${h.n}</span><span class="ln">${X(LANES[laneOf(h)])}</span></div>`:`<div class="ds" data-i="${i}"><span class="plus">+</span>${T("dAdd")}</div>`}
+ el.innerHTML=s;
+ el.querySelectorAll(".ds").forEach(d=>d.onclick=()=>{const i=+d.dataset.i;
+  if(arr[i]){arr.splice(i,1);drawDraft();return}
+  pickHero(n=>{arr.push(n);drawDraft()},[...DA,...DB2])});
+}
+$("#dclrA").onclick=()=>{DA=[];drawDraft()};$("#dclrB").onclick=()=>{DB2=[];drawDraft()};
+function teamStats(names){
+ const hs=names.map(HB);let ph=0,mg=0;hs.forEach(h=>{if(h.d==="p")ph++;else if(h.d==="m")mg++;else{ph+=.5;mg+=.5}});
+ const c=k=>hs.filter(h=>h.t.includes(k)).length,r=k=>hs.filter(h=>h.r[0]===k).length;
+ return {hs,ph,mg,cc:c("cc"),heal:c("heal")+c("heala"),healer:c("heala"),mob:c("mob"),burst:c("burst"),
+  front:hs.filter(h=>h.r.includes("t")||["tank","tankJ","roamT"].includes(h.p)).length,
+  roles:{t:r("t"),f:r("f"),a:r("a"),m:r("m"),x:r("x"),s:r("s")},lanes:hs.map(laneOf)};
+}
+function drawDraft(){
+ dSlots($("#dA"),DA,"A");dSlots($("#dB"),DB2,"B");
+ const R=$("#dres");
+ if(!DA.length&&!DB2.length){R.innerHTML=`<div class="empty">${T("dEmpty")}</div>`;return}
+ const me=teamStats(DA),en=teamStats(DB2);let html="";
+ const all=["exp","mid","gold","jungle","roam"],missing=all.filter(l=>!me.lanes.includes(l));
+ if(DA.length){
+  const w=[];
+  const dup=all.filter(l=>me.lanes.filter(x=>x===l).length>1);
+  dup.forEach(l=>w.push(["⚠️",`${X(LANES[l])}: ${T("wDup")}.`]));
+  if(DA.length>=3&&!me.front)w.push(["🛡️",T("wNoTank")]);
+  if(DA.length>=3&&me.mg<1)w.push(["🔮",T("wPhys")]);
+  if(DA.length>=3&&me.ph<1)w.push(["🗡️",T("wMag")]);
+  if(DA.length>=3&&me.cc<1)w.push(["🌀",T("wNoCC")]);
+  if(DA.length===5&&!me.healer&&!me.heal)w.push(["💚",T("wHeal")]);
+  if(!w.length)w.push(["✅",DA.length===5?T("dFull"):T("wGood")]);
+  html+=`<div class="box2"><h3>${T("dLanes")}</h3><div class="lanes">${all.map(l=>`<span class="lane ${me.lanes.includes(l)?"ok":"no"}">${me.lanes.includes(l)?"✓":"✗"} ${X(LANES[l])}</span>`).join("")}</div><h3 style="margin-top:6px">${T("dWarn")}</h3><div class="warns">${w.map(x=>`<div class="wn"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div></div>`;
+ }
+ if(DB2.length){
+  const w=[],n=DB2.length;
+  if(en.front>=2||en.hs.filter(h=>h.t.includes("tank")).length>=2)w.push(["🛡️",T("eTank"),"tank"]);
+  if(en.mg>=n*0.6&&n>=2)w.push(["🔮",T("eMag"),"mage"]);
+  if(en.ph>=n*0.6&&n>=2)w.push(["🗡️",T("ePhys"),"marksman"]);
+  if(en.roles.a>=1)w.push(["🥷",T("eAs"),"assassin"]);
+  if(en.heal>=2)w.push(["💚",T("eHeal"),"heal"]);
+  if(en.cc>=2)w.push(["🌀",T("eCC"),"cc"]);
+  if(en.mob>=2)w.push(["💨",T("eMob"),null]);
+  const myR=DA.length?null:null;
+  html+=`<div class="box2"><h3>${T("dEnemy")}</h3><div class="warns">${w.length?w.map(x=>{const th=x[2]&&THREATS[x[2]];const its=th?[...new Set(Object.values(th[3]).flat())].slice(0,4):[];return `<div class="wn"><b>${x[0]}</b><div style="flex:1"><div>${x[1]}</div>${its.length?`<div class="irow" style="margin-top:6px;gap:6px">${its.map(i=>`<span title="${esc(iname(i))}">${iicon(i,34)}</span>`).join("")}</div>`:""}</div></div>`}).join(""):`<div class="wn"><b>✅</b><span>—</span></div>`}</div></div>`;
+ }
+ if(DA.length<5){
+  const sc=H.filter(h=>!DA.includes(h.n)&&!DB2.includes(h.n)).map(h=>{
+   let s=0;const why=[];const ln=laneOf(h);
+   if(missing.includes(ln)){s+=10;why.push(T("rFill")+" ("+X(LANES[ln])+")")}else if(DA.length)s-=6;
+   if(DA.length>=2&&me.mg<1&&h.d==="m"){s+=4;why.push(T("rMag"))}
+   if(DA.length>=2&&me.ph<1&&h.d==="p"){s+=4;why.push(T("rPhys"))}
+   if(DA.length>=2&&!me.front&&(h.r.includes("t"))){s+=3;why.push(T("rTank"))}
+   if(me.cc<1&&h.t.includes("cc")){s+=2;why.push(T("rCC"))}
+   if(en.front>=2&&(["mkAs","mkKarrie","figAs"].includes(h.p)||h.d==="m")){s+=3;why.push(T("rVsTank"))}
+   if(en.roles.a>=2&&h.t.includes("cc")&&(h.r.includes("t")||h.r.includes("s"))){s+=3;why.push(T("rVsAs"))}
+   if(en.mob>=2&&h.t.includes("cc")){s+=2;why.push(T("rVsMob"))}
+   if(en.roles.x>=1&&h.r[0]==="a"){s+=2;why.push(T("rVsX"))}
+   if(en.heal>=2&&h.t.includes("burst")){s+=2;why.push(T("rVsHeal"))}
+   if(h.nw)s-=3;
+   return {h,s,why};
+  }).filter(x=>x.why.length).sort((a,b)=>b.s-a.s||a.h.n.localeCompare(b.h.n)).filter(function(x){this[laneOf(x.h)]=(this[laneOf(x.h)]||0)+1;return this[laneOf(x.h)]<=2}.bind({})).slice(0,8);
+  if(sc.length)html+=`<div class="box2"><h3>${T("dSug")}</h3><div class="sug">${sc.map(x=>`<div class="sg" data-n="${esc(x.h.n)}">${avatar(x.h,48)}<div><b>${x.h.n}</b><small>${x.h.r.map(RN).join(" · ")} · ${X(LANES[laneOf(x.h)])}</small><small style="color:#7ee0b0">${x.why.slice(0,3).join(" · ")}</small></div><button class="add" data-add="${esc(x.h.n)}">+</button></div>`).join("")}</div></div>`;
+ }
+ R.innerHTML=html;
+ R.querySelectorAll(".sg").forEach(g=>g.onclick=e=>{if(e.target.dataset.add){DA.push(e.target.dataset.add);drawDraft()}else openHero(g.dataset.n)});
+}
+
+/* ================= BUILD SİMÜLATÖRÜ ================= */
+let simH="",simS=[null,null,null,null,null,null],ipCb=null,ipCat="";
+function pickItem(cb){ipCb=cb;ipCat="";$("#ipq").value="";drawIp();$("#ip").classList.add("on")}
+function drawIp(){
+ $("#ipt").textContent=T("bSlot");$("#ipq").placeholder=T("isearch");
+ $("#ipr").innerHTML=[["",T("all")],...Object.keys(CAT).map(k=>[k,X(CAT[k])])].map(([k,l])=>`<button class="chip ${ipCat===k?"on":""}" data-k="${k}">${l}</button>`).join("");
+ $$("#ipr .chip").forEach(c=>c.onclick=()=>{ipCat=c.dataset.k;drawIp()});
+ const q=$("#ipq").value.trim().toLowerCase();
+ $("#ipg").innerHTML=Object.entries(IT).filter(([n,v])=>(!ipCat||v[0]===ipCat)&&(!q||n.toLowerCase().includes(q)||v[2].toLowerCase().includes(q))).map(([n])=>`<button data-n="${esc(n)}">${iicon(n,46)}<span>${iname(n)}</span><small>${price(n)}</small></button>`).join("");
+ $$("#ipg button").forEach(b=>b.onclick=()=>{const cb=ipCb;$("#ip").classList.remove("on");cb&&cb(b.dataset.n)});
+}
+$("#ipq").oninput=drawIp;$("#ipx").onclick=()=>$("#ip").classList.remove("on");
+$("#ip").onclick=e=>{if(e.target.id==="ip")$("#ip").classList.remove("on")};
+$("#simLoad").onclick=()=>{if(!simH)return pickHero(n=>{simH=n;simS=[...P[HB(n).p].b];drawSim()});simS=[...P[HB(simH).p].b];drawSim()};
+$("#simClear").onclick=()=>{simS=[null,null,null,null,null,null];drawSim()};
+function drawSim(){
+ heroBtn($("#simHero"),simH,n=>{simH=n;drawSim()});
+ $("#sslots").innerHTML=simS.map((n,i)=>n?`<div class="ss f" data-i="${i}"><span class="n">${i+1}</span><span class="rm" data-rm="${i}">×</span>${iicon(n,52)}<b>${iname(n)}</b><span class="pr">${price(n)}</span></div>`:`<div class="ss" data-i="${i}"><span class="n">${i+1}</span><span class="plus">+</span><b style="color:var(--mu)">${T("bSlot")}</b></div>`).join("");
+ $$("#sslots .ss").forEach(d=>d.onclick=e=>{const i=+d.dataset.i;if(e.target.dataset.rm!==undefined){simS[i]=null;drawSim();return}pickItem(n=>{simS[i]=n;drawSim()})});
+ const items=simS.filter(Boolean),tot=items.reduce((a,n)=>a+price(n),0);
+ $("#simTotal").textContent="💰 "+tot.toLocaleString("tr-TR");
+ const w=[],h=simH&&HB(simH),cat=n=>IT[n][0];
+ if(!items.length)w.push(["ℹ️",T("bEmpty")]);
+ else{
+  const boots=items.filter(n=>cat(n)==="mov").length;
+  if(boots>1)w.push(["⛔",T("bBoots2")]);
+  if(!boots&&items.length>=3)w.push(["👟",T("bBoots0")]);
+  [...new Set(items)].forEach(n=>{if(items.filter(x=>x===n).length>1&&!/Potion/.test(n))w.push(["⚠️",`${iname(n)} ${T("bDup")}`])});
+  const atk=items.filter(n=>cat(n)==="atk"&&!/Potion|Sky Piercer|Fleeting|Winter/.test(n)).length,mag=items.filter(n=>cat(n)==="mag"&&!/Potion|Fleeting|Winter/.test(n)).length;
+  if(h&&h.d==="m"&&atk>=2)w.push(["🔮",T("bPhysOnMag")]);
+  if(h&&h.d==="p"&&mag>=2)w.push(["🗡️",T("bMagOnPhys")]);
+  if(items.length===6&&!items.some(n=>cat(n)==="def"||/Winter|Wind of Nature|Rose Gold|Queen/.test(n)))w.push(["🛡️",T("bNoDef")]);
+  if(h&&h.r[0]==="t"&&atk+mag>=3)w.push(["⚠️",T("bTankDmg")]);
+  if(!w.length)w.push(["✅",T("bOk")]);
+ }
+ $("#simWarn").innerHTML=w.map(x=>`<div class="wn"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+}
+$("#simCopy").onclick=async()=>{
+ const items=simS.filter(Boolean),tot=items.reduce((a,n)=>a+price(n),0);
+ const txt=(simH?simH+" — ":"")+items.map((n,i)=>`${i+1}) ${iname(n)}`).join(", ")+` | ${T("total")}: ${tot}`;
+ try{await navigator.clipboard.writeText(txt);$("#simMsg").textContent=T("bCopied")}catch(e){$("#simMsg").textContent=T("bCopyErr")+" "+txt}
+};
+
+/* ================= HANGİ KAHRAMAN BANA GÖRE ================= */
+const EASY=new Set(["Layla","Miya","Balmond","Tigreal","Eudora","Nana","Alucard","Zilong","Saber","Franco","Estes","Rafaela","Hylos","Bruno","Aurora","Freya","Akai","Alice","Clint","Hanabi","Johnson","Minotaur","Floryn","Angela","Cyclops","Vale","Layla","Irithel","Moskov","Bane","Martis","Uranus","Gatotkaca","Thamuz","Yu Zhong","Masha","Cecilion","Zhask","Gord"]);
+const HARD=new Set(["Fanny","Ling","Gusion","Lancelot","Hayabusa","Kagura","Wanwan","Chou","Joy","Benedetta","Julian","Selena","Harith","Lylia","Yve","Novaria","Hirara","Suyou","Aamon","Paquito","Arlott","Xavier","Mathilda","Esmeralda","Kadita","Helcurt","Sora","Marcel","Zetian","Cici","Edith","Granger","Beatrix","Natalia","Harley","Karina"]);
+const QZ=[
+ [["Takımda en çok hangi işi yapmak istersin?","Which job do you enjoy most in a team?"],[
+  [["Önde durup hasarı karşılamak","Standing in front and soaking damage"],{t:3,f:1,tank:1}],
+  [["Rakipleri tek tek avlamak","Hunting enemies one by one"],{a:3,burst:1}],
+  [["Uzaktan büyüyle patlatmak","Blasting with magic from range"],{m:3,burst:1}],
+  [["Uzaktan sürekli ateş etmek","Shooting constantly from range"],{x:3,aspd:1}],
+  [["Takımı korumak ve iyileştirmek","Protecting and healing the team"],{s:3,heala:2}]]],
+ [["Yakın dövüş mü, uzaktan saldırı mı?","Melee or ranged?"],[
+  [["Yakın dövüş, göğüs göğüse","Melee, up close"],{t:1,f:2,a:1}],
+  [["Uzaktan, güvenli mesafeden","Ranged, from a safe distance"],{m:1,x:2,s:1}],
+  [["Fark etmez","Doesn't matter"],{}]]],
+ [["Savaşta nasıl oynarsın?","How do you fight?"],[
+  [["Hızlı girip hızlı çıkarım","Hit and run"],{mob:2,a:1}],
+  [["Uzun savaşırım, dayanırım","Long fights, I stay alive"],{f:2,heal:2}],
+  [["Tek komboyla bitiririm","One combo and done"],{burst:2,m:1}],
+  [["Durmadan vururum","Never stop hitting"],{aspd:2,x:1}]]],
+ [["Rakibi sersemletip kontrol etmek hoşuna gider mi?","Do you like stunning and controlling enemies?"],[
+  [["Evet, en sevdiğim şey","Yes, my favorite"],{cc:3,t:1}],
+  [["Arada sırada","Sometimes"],{cc:1}],
+  [["Hayır, hasar vermek daha önemli","No, damage matters more"],{burst:1,aspd:1}]]],
+ [["Kahramanın ne kadar hareketli olsun?","How mobile should your hero be?"],[
+  [["Çok hareketli, uçup kaçsın","Very mobile, dashing everywhere"],{mob:3}],
+  [["Sağlam olsun yeter","Durable is enough"],{tank:2,heal:1}],
+  [["Önemli değil","Not important"],{}]]],
+ [["Ne kadar deneyimlisin?","How experienced are you?"],[
+  [["Yeni başladım","Just started"],{easy:4}],
+  [["Biraz oynadım","Played a bit"],{easy:1}],
+  [["Çok iyiyim, zorlu kahraman isterim","Very good, give me a hard hero"],{hard:4}]]],
+ [["Maçta nasıl bir oyuncusun?","What kind of player are you?"],[
+  [["Takım için oynarım","I play for the team"],{s:1,t:1,heala:1,cc:1}],
+  [["Takımı sırtlarım","I carry the team"],{x:1,a:1,burst:1}],
+  [["İkisi de","Both"],{f:1}]]]
+];
+let qi=0,qs={};
+function drawQuiz(){
+ const Z=$("#qz");
+ if(qi<QZ.length){
+  const q=QZ[qi];
+  Z.innerHTML=`<div class="qbar"><i style="width:${qi/QZ.length*100}%"></i></div><div class="qn">${T("qOf")} ${qi+1} / ${QZ.length}</div><div class="qq">${X(q[0])}</div><div class="qo">${q[1].map((o,i)=>`<button data-i="${i}">${X(o[0])}</button>`).join("")}</div>`;
+  Z.querySelectorAll(".qo button").forEach(b=>b.onclick=()=>{const w=q[1][+b.dataset.i][1];for(const k in w)qs[k]=(qs[k]||0)+w[k];qi++;drawQuiz()});
+  return;
+ }
+ const rk=Object.keys(ROLES).sort((a,b)=>(qs[b]||0)-(qs[a]||0));const best=rk[0];
+ const sc=H.filter(h=>!h.nw).map(h=>{let s=0;if(h.r[0]===best)s+=8;else if(h.r.includes(best))s+=4;else if(h.r.includes(rk[1]))s+=2;
+  h.t.forEach(t=>s+=(qs[t]||0));if(EASY.has(h.n))s+=(qs.easy||0);if(HARD.has(h.n))s+=(qs.hard||0)-(qs.easy||0);return {h,s}}).sort((a,b)=>b.s-a.s||a.h.n.localeCompare(b.h.n)).slice(0,3);
+ const DESC={t:["Takımın kalkanısın: önde durur, rakibi kontrol eder, arkadaşlarını korursun.","You're the team's shield: you stand in front, control enemies and protect allies."],f:["Hem dayanıklı hem vurucusun: uzun savaşlarda ayakta kalan oyuncusun.","Both tough and damaging: you're the one still standing in long fights."],a:["Avcısın: fırsat kollar, arka saftakileri tek hamlede indirirsin.","You're a hunter: you wait for the moment and take out backliners in one go."],m:["Büyü ustasısın: uzaktan büyük hasar ve kontrol sağlarsın.","You're a spell master: big damage and control from range."],x:["Takımın ana hasar kaynağısın: güvenli konumdan sürekli vurursun.","You're the team's main damage: you keep hitting from a safe spot."],s:["Takımın kahramanısın: iyileştirir, korur, herkesi güçlendirirsin.","You're the team's hero: you heal, protect and empower everyone."]};
+ Z.innerHTML=`<div class="qbar"><i style="width:100%"></i></div><div class="qr"><div class="qn">${T("qRes")}</div><h2>${RN(best)}</h2><p style="color:#d6d9ee">${X(DESC[best])}</p><div class="rolebig" style="margin-top:14px">${T("qPick")}</div><div class="qhs">${sc.map(x=>`<div class="qh" data-n="${esc(x.h.n)}">${avatar(x.h,70)}<b>${x.h.n}</b><small>${x.h.r.map(RN).join(" · ")} · ${X(LANES[laneOf(x.h)])}</small></div>`).join("")}</div><p class="meta">${T("qTap")}</p><button class="btn" id="qagain" style="margin-top:12px">${T("qAgain")}</button></div>`;
+ Z.querySelectorAll(".qh").forEach(c=>c.onclick=()=>openHero(c.dataset.n));
+ $("#qagain").onclick=()=>{qi=0;qs={};drawQuiz()};
+}
+
+/* ================= KARŞILAŞTIRMA ================= */
+let cA="",cB="";
+function drawCompare(){
+ heroBtn($("#cmpA"),cA,n=>{cA=n;drawCompare()},[cB]);heroBtn($("#cmpB"),cB,n=>{cB=n;drawCompare()},[cA]);
+ const R=$("#cmpres");
+ if(!cA||!cB){R.innerHTML=`<div class="empty">${T("kPick")}</div>`;return}
+ const a=HB(cA),b=HB(cB),pa=P[a.p],pb=P[b.p];
+ const vs=(me,op)=>{const ks=threatsOf(op);const its=[...new Set(ks.flatMap(k=>THREATS[k][3][me.r[0]]||[]))].slice(0,5);return `<div class="icr">${its.map(i=>`<span title="${esc(iname(i))}">${iicon(i,34)}</span>`).join("")}</div><div class="meta" style="margin-top:4px">${its.map(iname).join(", ")}</div>`};
+ const row=(l,x,y)=>`<div class="cr"><div>${l}</div><div>${x}</div><div>${y}</div></div>`;
+ const tags=h=>h.t.map(t=>X(TAGS[t])).join(", ")||"—";
+ const bld=p=>`<div class="icr">${p.b.map(i=>`<span title="${esc(iname(i))}">${iicon(i,34)}</span>`).join("")}</div>`;
+ const cost=p=>"💰 "+p.b.reduce((s,n)=>s+price(n),0).toLocaleString("tr-TR");
+ R.innerHTML=`<div class="ct">
+ ${row("",`<div style="display:flex;gap:8px;align-items:center;cursor:pointer" data-o="${esc(a.n)}">${avatar(a,40)}<b>${a.n}</b></div>`,`<div style="display:flex;gap:8px;align-items:center;cursor:pointer" data-o="${esc(b.n)}">${avatar(b,40)}<b>${b.n}</b></div>`)}
+ ${row(T("kRole"),a.r.map(RN).join(" · "),b.r.map(RN).join(" · "))}
+ ${row(T("kLane"),X(LANES[laneOf(a)]),X(LANES[laneOf(b)]))}
+ ${row(T("kDmg"),dmgName(a.d),dmgName(b.d))}
+ ${row(T("kTags"),tags(a),tags(b))}
+ ${row(T("kBuild"),bld(pa),bld(pb))}
+ ${row(T("kCost"),cost(pa),cost(pb))}
+ ${row(T("kEmb"),X(EM[pa.e[0]])+"<br><span class='meta'>"+pa.e.slice(1).map(tname).join(" · ")+"</span>",X(EM[pb.e[0]])+"<br><span class='meta'>"+pb.e.slice(1).map(tname).join(" · ")+"</span>")}
+ ${row(T("kSp"),pa.s.map(sname).join(", "),pb.s.map(sname).join(", "))}
+ ${row(T("kVs"),`<span class="meta">${a.n} → ${b.n}</span>`+vs(a,b),`<span class="meta">${b.n} → ${a.n}</span>`+vs(b,a))}
+ </div>`;
+ R.querySelectorAll("[data-o]").forEach(e=>e.onclick=()=>openHero(e.dataset.o));
+}
+
+/* ================= YENİ BAŞLAYAN REHBERİ ================= */
+const GUIDE=[
+[["Oyunun amacı","The goal"],[`<p>İki takım 5'e 5 savaşır. Amaç <b>rakibin ana üssünü (Kristal) yıkmaktır</b>. Bunun için önce koridorlardaki kuleleri yıkman gerekir. Kill almak güzeldir ama maçı kazandıran kuleler ve üstür.</p><ul><li>Her takımın 3 koridorda kuleleri vardır: üst, orta, alt.</li><li>Minyonlar (küçük askerler) kendiliğinden koridorlarda yürür; onları öldürmek sana altın ve tecrübe (EXP) verir.</li><li>Öldüğünde bir süre beklersin; maç ilerledikçe bu süre uzar. Gereksiz ölmemek çok önemlidir.</li></ul>`,`<p>Two teams fight 5v5. The goal is to <b>destroy the enemy base (Crystal)</b>. First you have to take down the turrets in the lanes. Kills are nice, but turrets and the base win games.</p><ul><li>Each team has turrets in 3 lanes: top, mid and bottom.</li><li>Minions walk down the lanes on their own; killing them gives gold and EXP.</li><li>When you die you wait to respawn, and the timer grows as the game goes on. Avoiding pointless deaths matters a lot.</li></ul>`]],
+[["Roller ne iş yapar?","What does each role do?"],[`<ul><li><b>Tank:</b> Önde durur, hasarı karşılar, rakibi sersemletip savaşı başlatır.</li><li><b>Dövüşçü:</b> Hem dayanıklı hem vurucu; genelde EXP koridorunda oynar.</li><li><b>Suikastçı:</b> Hızlı ve yüksek hasarlı; arka saftaki büyücü ve nişancıları avlar. Genelde ormancıdır.</li><li><b>Büyücü:</b> Uzaktan büyü hasarı ve kontrol sağlar; orta koridorda oynar.</li><li><b>Nişancı:</b> Geç oyunda en çok hasarı veren rol; uzaktan sürekli vurur, altın koridorunda oynar.</li><li><b>Destek:</b> Takımı iyileştirir, korur ve güçlendirir.</li></ul>`,`<ul><li><b>Tank:</b> Stands in front, soaks damage and starts fights with crowd control.</li><li><b>Fighter:</b> Durable and damaging; usually plays EXP lane.</li><li><b>Assassin:</b> Fast with high damage; hunts mages and marksmen. Usually the jungler.</li><li><b>Mage:</b> Magic damage and control from range; plays mid lane.</li><li><b>Marksman:</b> The top late-game damage dealer; hits from range in gold lane.</li><li><b>Support:</b> Heals, protects and empowers the team.</li></ul>`]],
+[["Koridorlar ve takım dizilimi","Lanes and team setup"],[`<p>Standart bir takım şöyle dağılır:</p><ul><li><b>EXP Koridoru:</b> Dövüşçü. Tecrübeyi tek başına toplar, hızlı seviye atlar.</li><li><b>Orta Koridor:</b> Büyücü. Koridoru temizledikten sonra diğer koridorlara yardıma gider.</li><li><b>Altın Koridoru:</b> Nişancı. Altını tek başına toplar, ekipmanlarını hızlı tamamlar.</li><li><b>Orman:</b> Suikastçı veya dövüşçü. Orman canavarlarını keser (Misilleme büyüsü şart), fırsat buldukça koridorlara baskın yapar.</li><li><b>Dolaşım (Roam):</b> Tank veya destek. Takım arkadaşlarının yanında gezer, haritayı izler, savaş başlatır.</li></ul><p>Draft Asistanı sayfası takımında hangi koridorun eksik olduğunu gösterir.</p>`,`<p>A standard team is split like this:</p><ul><li><b>EXP Lane:</b> Fighter. Collects EXP alone and levels fast.</li><li><b>Mid Lane:</b> Mage. Clears the wave, then helps other lanes.</li><li><b>Gold Lane:</b> Marksman. Collects gold alone to finish items fast.</li><li><b>Jungle:</b> Assassin or fighter. Farms jungle monsters (Retribution is required) and ganks lanes.</li><li><b>Roam:</b> Tank or support. Follows teammates, watches the map, starts fights.</li></ul><p>The Draft Assistant shows which lane your team is missing.</p>`]],
+[["Kaplumbağa ve Lord","Turtle and Lord"],[`<ul><li><b>Kaplumbağa:</b> Maçın başlarında nehirde çıkar. Öldüren takımın herkesine altın ve tecrübe verir. Erken oyunda çok değerlidir.</li><li><b>Lord:</b> Maçın ortalarından itibaren çıkar. Öldüren takımın yanında savaşarak koridoru iter; kuleleri yıkmak için büyük fırsattır.</li><li>Bu hedefleri almadan önce rakiplerin nerede olduğuna bak. Rakip görünmüyorsa pusuya düşebilirsin.</li><li>Rakipten birkaç kişi ölünce hemen Kaplumbağa veya Lord'a git; en güvenli zaman budur.</li></ul>`,`<ul><li><b>Turtle:</b> Spawns in the river early in the game. Gives gold and EXP to the whole team that kills it. Very valuable early.</li><li><b>Lord:</b> Spawns from mid game. It pushes a lane for the team that kills it; a big chance to take turrets.</li><li>Check where enemies are before taking objectives. If they're missing from the map, you may be ambushed.</li><li>Right after a few enemies die, go for Turtle or Lord; that's the safest moment.</li></ul>`]],
+[["Ekipman almanın temelleri","Item basics"],[`<ul><li><b>Önce bot:</b> İlk altınla genelde bot alınır; bot sana hareket hızı verir. Oyunda sadece bir bot taşıyabilirsin.</li><li><b>Kendi hasar türüne göre al:</b> Büyücüler büyü, nişancı ve dövüşçüler fiziksel saldırı ekipmanı alır.</li><li><b>Rakibe göre değiştir:</b> Rakip çok iyileşiyorsa iyileşme azaltıcı, çok büyü hasarı varsa büyü direnci al. Karşı Ekipman sayfası bunu sana söyler.</li><li><b>Son ekipman:</b> Geç oyunda Ölümsüzlük çok güvenli bir seçimdir.</li><li>Altının biriktiğinde üsse dönüp alışveriş yap; cebinde altın taşımak işe yaramaz.</li></ul>`,`<ul><li><b>Boots first:</b> Your first gold usually goes to boots for movement speed. You can carry only one pair.</li><li><b>Match your damage type:</b> Mages buy magic items; marksmen and fighters buy physical attack items.</li><li><b>Adapt to the enemy:</b> Buy anti-heal against healing and magic defense against magic damage. The Counter page tells you what to buy.</li><li><b>Last item:</b> Immortality is a very safe late-game pick.</li><li>When gold piles up, recall and shop; unspent gold does nothing.</li></ul>`]],
+[["Savaş büyüsü ve amblem seçimi","Choosing spells and emblems"],[`<ul><li><b>Ormancıysan Misilleme şarttır.</b> Orman canavarlarını hızlı kesmeni sağlar.</li><li><b>Işınlan</b> neredeyse her kahramanda işe yarar: kaçış da olur, baskın da.</li><li>Nişancılar sık sık Saflaştırma veya İlham, tanklar İntikam veya Taşlaşma alır.</li><li><b>Amblem:</b> Genelde kendi rolünün amblemi seçilir. Her maçta 3 yetenek seçersin: 1., 2. ve 3. kademeden birer tane.</li><li>Her kahraman sayfasında önerilen büyü ve amblemi bulabilirsin.</li></ul>`,`<ul><li><b>If you jungle, Retribution is required.</b> It makes farming monsters fast.</li><li><b>Flicker</b> works on almost every hero: for escapes and engages.</li><li>Marksmen often take Purify or Inspire; tanks take Vengeance or Petrify.</li><li><b>Emblem:</b> Usually pick your role's emblem and 3 talents, one from each tier.</li><li>Each hero page shows the suggested spell and emblem.</li></ul>`]],
+[["Haritayı okumak","Reading the map"],[`<ul><li>Sol üstteki <b>mini haritaya</b> sık sık bak. Rakiplerden biri haritadan kaybolduysa sana doğru geliyor olabilir.</li><li>Çalıların içinde rakip saklanabilir; tek başına çalıya girme.</li><li>Kendi kulene yakın oynamak daha güvenlidir; kule rakibe hasar verir.</li><li>Takım arkadaşların savaşa giriyorsa yanlarına git; 5'e 4 savaş neredeyse her zaman kaybedilir.</li></ul>`,`<ul><li>Check the <b>mini map</b> often. If an enemy disappears, they may be coming for you.</li><li>Enemies can hide in bushes; don't walk into them alone.</li><li>Playing near your turret is safer; it damages enemies.</li><li>When your team starts a fight, join it; a 4v5 is almost always lost.</li></ul>`]],
+[["Yeni başlayanlar için 10 altın kural","10 golden rules for beginners"],[`<ol style="padding-left:20px"><li>Gereksiz yere ölme; ölmek rakibe altın verir.</li><li>Minyonları kes; altının çoğu buradan gelir.</li><li>Önce kuleleri düşün, sonra kill'i.</li><li>Tek başına rakip ormanına girme.</li><li>Mini haritaya her birkaç saniyede bir bak.</li><li>Takımınla birlikte hareket et.</li><li>Kaplumbağa ve Lord'u kaçırma.</li><li>Ekipmanını rakibe göre değiştir.</li><li>Başta 2-3 kolay kahramanla ustalaş, sonra yenilerini dene.</li><li>Sohbette tartışma; moral bozuk takım kaybeder.</li></ol>`,`<ol style="padding-left:20px"><li>Don't die for nothing; deaths feed the enemy gold.</li><li>Farm minions; most of your gold comes from them.</li><li>Think turrets first, kills second.</li><li>Don't enter the enemy jungle alone.</li><li>Check the mini map every few seconds.</li><li>Move with your team.</li><li>Don't miss Turtle and Lord.</li><li>Adapt your items to the enemy.</li><li>Master 2-3 easy heroes first, then try new ones.</li><li>Don't argue in chat; a tilted team loses.</li></ol>`]]
+];
+function drawGuide(){
+ const open=[...$$("#gd details")].map(d=>d.open);
+ $("#gd").innerHTML=GUIDE.map((g,i)=>`<details class="gs" ${open[i]||(!open.length&&i===0)?"open":""}><summary><span class="gnum">${i+1}</span>${X(g[0])}</summary><div class="gb">${X(g[1])}</div></details>`).join("");
+}
+
+function drawExtras(){drawDraft();drawSim();drawQuiz();drawCompare();drawGuide();if($("#pk").classList.contains("on"))drawPk()}
+
+/* ================= HATA BİLDİR ================= */
+let rType="rt1";
+function drawReport(){
+ $("#rtypes").innerHTML=["rt1","rt2","rt3","rt4","rt5"].map(k=>`<button type="button" class="chip ${rType===k?"on":""}" data-k="${k}">${T(k)}</button>`).join("");
+ $$("#rtypes .chip").forEach(c=>c.onclick=()=>{rType=c.dataset.k;drawReport()});
+ $("#rmsg").placeholder=T("rMsgPh");
+ $("#rlist").innerHTML=[...H.map(h=>h.n),...Object.keys(IT).map(iname)].map(n=>`<option value="${esc(n)}">`).join("");
+}
+const escH=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let DB=null,UID=null;
+async function getDb(){
+ if(DB&&UID)return true;
+ if(!window.claude||!window.claude.use)return false;
+ try{const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);if(!d||!u)return false;DB=d;UID=await u.id();return !!UID}catch(e){return false}
+}
+$("#rform").onsubmit=async e=>{
+ e.preventDefault();
+ const msg=$("#rmsg").value.trim(),konu=$("#rhero").value.trim(),res=$("#rres"),btn=$("#rsend");
+ if(msg.length<8){res.textContent=T("rShort");res.style.color="var(--gold)";return}
+ btn.disabled=true;res.textContent="…";res.style.color="var(--mu)";
+ const entry={tur:T(rType),konu,mesaj:msg,dil:L,zaman:new Date().toISOString()};
+ let ok=false;
+ if(window.claude&&window.claude.use){
+  if(await getDb()){
+   try{
+    const ref=DB.doc("reports/"+UID);const snap=await ref.get();
+    const prev=snap.exists?(snap.data().items||[]):[];
+    await ref.set({items:[...prev,entry].slice(-30),son:entry.zaman});ok=true;
+   }catch(err){ok=false}
+  }else{res.textContent=T("rNo");res.style.color="var(--gold)";btn.disabled=false;return}
+ }else{
+  ok=false;
+ }
+ btn.disabled=false;
+ if(ok){res.textContent=T("rOk");res.style.color="var(--grn,#4fcf9a)";$("#rmsg").value="";$("#rhero").value="";loadAdmin()}
+ else{res.textContent=T("rErr");res.style.color="#ff6b7d"}
+};
+let admSub=null;
+async function loadAdmin(){
+ if(admSub||!(await getDb()))return;
+ try{
+  admSub=DB.collection("reports").onSnapshot(snap=>{
+   const all=[];snap.docs.forEach(d=>{const v=d.data();(v.items||[]).forEach(it=>all.push(it))});
+   all.sort((a,b)=>String(b.zaman).localeCompare(String(a.zaman)));
+   $("#adm").style.display="block";
+   $("#admlist").innerHTML=all.length?all.map(it=>`<div class="rep"><div class="top2"><span class="tg2">${escH(it.tur||"")}</span>${it.konu?`<span>${escH(it.konu)}</span>`:""}<span>${escH(new Date(it.zaman).toLocaleString(L==="en"?"en-GB":"tr-TR"))}</span></div><p>${escH(it.mesaj||"")}</p></div>`).join(""):`<p style="color:var(--mu)">${T("rNone")}</p>`;
+  },()=>{$("#adm").style.display="none"});
+ }catch(e){}
+}
+setTimeout(loadAdmin,0);
+
+/* ================= GITHUB PAGES: GOOGLE FORM + UYGULAMA ================= */
+const GFORM="https://docs.google.com/forms/d/e/1FAIpQLSfnb8YiKHXoYAt2exjbBUCPH_ijlZQhyLRc3qguQVszDR3Cpw/viewform?embedded=true";  /* Google Form gömme adresi */
+const ON_CLAUDE=!!(window.claude&&window.claude.use);
+if(!ON_CLAUDE&&GFORM){
+ $("#rform").hidden=true;$("#adm").hidden=true;
+ $("#gform").hidden=false;
+ $("#gform").innerHTML=`<iframe src="${GFORM}" style="width:100%;max-width:680px;height:1150px;border:0;border-radius:16px;background:#fff" loading="lazy" title="Hata Bildir"></iframe>`;
+}
+let deferredPrompt=null;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),isStandalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+Object.assign(UI.tr,{inst:"📲 Uygulamayı yükle",iosHint:"iPhone'da yüklemek için: Safari'de alttaki Paylaş düğmesine dokun, sonra 'Ana Ekrana Ekle'yi seç."});
+Object.assign(UI.en,{inst:"📲 Install app",iosHint:"To install on iPhone: tap the Share button in Safari, then choose 'Add to Home Screen'."});
+function showInst(){const b=$("#instBtn");b.textContent=T("inst");b.hidden=false}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;showInst()});
+if(isIOS&&!isStandalone&&!ON_CLAUDE)showInst();
+$("#instBtn").onclick=async()=>{
+ if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("#instBtn").hidden=true}
+ else if(isIOS){alert(T("iosHint"))}
+};
+window.addEventListener("appinstalled",()=>{$("#instBtn").hidden=true});
+if("serviceWorker" in navigator&&location.protocol==="https:"&&!ON_CLAUDE){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+
+/* ================= BAŞLAT ================= */
+goTab("heroes");
+if(L!=="tr"&&L!=="en"){L="tr";$("#wel").classList.add("on")}
+applyLang();
+</script>
+</body>
+</html>

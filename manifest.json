@@ -1,0 +1,17 @@
+{
+  "name": "MLBB Rehberi",
+  "short_name": "MLBB Rehberi",
+  "description": "Mobile Legends kahraman build'leri, karşı ekipman, draft asistanı ve daha fazlası. Resmi olmayan hayran yapımıdır.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0d1a",
+  "theme_color": "#0a0d1a",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
