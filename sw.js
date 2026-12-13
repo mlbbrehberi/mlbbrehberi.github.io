@@ -1,5 +1,5 @@
 /* MLBB Rehberi - internetsiz çalışma için önbellek */
-const CACHE = "mlbb-rehberi-v1";
+const CACHE = "mlbb-rehberi-v2";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

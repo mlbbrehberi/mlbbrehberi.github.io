@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="MLBB Rehberi">
-<meta name="description" content="Mobile Legends kahraman build'leri, karşı ekipman, draft asistanı, build simülatörü ve yeni başlayan rehberi. Türkçe, ücretsiz, resmi olmayan hayran sitesi.">
+<meta name="description" content="Mobile Legends kahraman build'leri, karşı ekipman, draft asistanı, karşı kahraman bulucu, build simülatörü ve yeni başlayan rehberi. Türkçe, ücretsiz, resmi olmayan hayran sitesi.">
 <title>MLBB Rehberi – Heroes, Itemlar ve Counter Analizi</title>
 <meta name="claude:search" content="Mobile Legends: Bang Bang için Türkçe ve İngilizce hero rehberi. Tüm heroes role göre listelenir; her hero sayfasında sıralı 6 item build'i, amblem ve yetenekleri, savaş büyüsü ve ona karşı alınacak itemlar çizgi ikonlarla gösterilir. Basit counter aracı rakipte çok tank, büyücü veya suikastçı varsa ne alınacağını söyler; item, savaş büyüsü ve amblem sözlükleri vardır. Draft asistanı, build simülatörü, "hangi kahraman bana göre" testi, kahraman karşılaştırma, favoriler ve yeni başlayan rehberi de vardır. Girişte dil soran koyu temalı oyun wiki'si.">
 <style>
@@ -61,6 +61,7 @@ section{display:none}section.on{display:block}
     <button data-t="draft" data-i="tD">Draft</button>
     <button data-t="sim" data-i="tB">Build</button>
     <button data-t="quiz" data-i="tQ">Bana Göre</button>
+    <button data-t="vsh" data-i="tV">Karşı Kahraman</button>
     <button data-t="compare" data-i="tK">Karşılaştır</button>
     <button data-t="counter" data-i="tC">Karşı Ekipman</button>
     <button data-t="items" data-i="tI">Ekipmanlar</button>
@@ -103,7 +104,7 @@ section{display:none}section.on{display:block}
 .rc>p{color:var(--mu);font-size:13px;margin-bottom:10px}
 .irow{display:flex;gap:10px;flex-wrap:wrap}
 .ii{width:96px;text-align:center;cursor:pointer}
-.ii .ic{margin:0 auto 5px}
+.ii .ic,.ii .av{margin:0 auto 5px;display:block}
 .ii b{font-size:12px;display:block;line-height:1.25}
 .ii small{display:block;color:var(--mu);font-size:10.5px}
 .empty{color:var(--mu);text-align:center;padding:26px;border:1px dashed var(--line);border-radius:var(--r)}
@@ -244,6 +245,28 @@ section{display:none}section.on{display:block}
 </style>
 <div class="ph"><h1 data-i="qT"></h1><p data-i="qP"></p></div>
 <div class="qz" id="qz"></div>
+</section>
+
+<section id="vsh">
+<style>
+.vlist{display:grid;gap:8px;margin-top:12px}
+.vc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;cursor:pointer}
+.vc:hover{border-color:var(--gold)}
+.vc .av{width:52px;height:52px;flex:0 0 52px}
+.vc .rk{font-weight:900;color:var(--gold);width:22px;text-align:center;flex:0 0 22px}
+.vc .inf{flex:1;min-width:0}
+.vc .inf b{font-size:15px}
+.vc .inf small{display:block;color:var(--mu);font-size:12px}
+.eb{height:7px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:6px}
+.eb i{display:block;height:100%;background:linear-gradient(90deg,#4fcf9a,#f2bd4b);border-radius:9px}
+.ev{font-weight:800;color:#7ee0b0;font-size:15px;flex:0 0 auto;text-align:right}
+.ev small{display:block;color:var(--mu);font-size:10.5px;font-weight:600}
+.src{color:var(--mu);font-size:12.5px;margin-top:14px;line-height:1.5}
+.src a{color:var(--gold)}
+</style>
+<div class="ph"><h1 data-i="vT"></h1><p data-i="vP"></p></div>
+<div class="hbtn" id="vsHero" style="max-width:420px"></div>
+<div id="vsres"></div>
 </section>
 
 <section id="compare">
@@ -871,7 +894,7 @@ function goTab(t){
  window.scrollTo(0,0);
 }
 $$("#tabs button").forEach(b=>b.onclick=()=>goTab(b.dataset.t));
-const MORE=[["compare","⚖️","tK"],["counter","🛡️","tC"],["items","🗡️","tI"],["spells","✨","tS"],["emblems","🏅","tE"],["guide","📘","tG"],["report","📝","tR"]];
+const MORE=[["vsh","🎯","tV"],["compare","⚖️","tK"],["counter","🛡️","tC"],["items","🗡️","tI"],["spells","✨","tS"],["emblems","🏅","tE"],["guide","📘","tG"],["report","📝","tR"]];
 function drawSheet(){$("#sgrid").innerHTML=MORE.map(([t,e,k])=>`<button data-t="${t}" class="${curTab===t?"on":""}"><span class="e">${e}</span>${T(k)}</button>`).join("");$$("#sgrid button").forEach(b=>b.onclick=()=>goTab(b.dataset.t))}
 $$("#bnav button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="more"){drawSheet();$("#msheet").classList.add("on")}else goTab(b.dataset.t)});
 $("#msheet").onclick=e=>{if(e.target.id==="msheet")$("#msheet").classList.remove("on")};
@@ -926,10 +949,13 @@ function openHero(name){
     <div class="tal">${p.e.slice(1).map((t,i)=>`<div class="trow">${ticon(t,34)}<div><i>${i+1}</i>${tname(t)}${L!=="en"?` <span style="color:var(--mu);font-size:11px">(${t})</span>`:""} <span style="color:var(--mu)">— ${X(TL[t][2])}</span></div></div>`).join("")}</div></div>
    <div><h4>${T("spell")}</h4><div style="display:grid;gap:8px">${spells}</div></div>
   </div>
+  ${(CTR[h.n]||[]).length?`<div class="sec"><h4>${T("vTop")} <a href="#" id="mvs" style="float:right;color:var(--gold);text-transform:none;letter-spacing:0;font-weight:700">${T("vAll")} →</a></h4><div class="irow">${CTR[h.n].slice(0,4).map(([n,e])=>`<div class="ii mh" data-h="${esc(n)}">${avatar(HB(n),48)}<b>${n}</b><small style="color:#7ee0b0;font-weight:700">+${e.toFixed(1)}</small></div>`).join("")}</div></div>`:""}
   <div class="sec"><h4>${T("vs")}</h4><div class="vs">${thr.map(k=>{const th=THREATS[k];const items=[...new Set(Object.values(th[3]).flat())].slice(0,5);return `<div class="row"><b>${X(th)}</b><div class="irow">${items.map(n=>`<div class="ii bs" data-it="${esc(n)}">${iicon(n,42)}<b>${iname(n)}</b></div>`).join("")}</div></div>`}).join("")}</div></div>
  </div>`;
  $$("#mb .bs").forEach(b=>b.onclick=()=>showTip(b.dataset.it));
  $("#mfav").onclick=()=>toggleFav(name);
+ $$("#mb .mh").forEach(e=>e.onclick=()=>openHero(e.dataset.h));
+ const mv=$("#mvs");if(mv)mv.onclick=ev=>{ev.preventDefault();vsH=name;closeMd();goTab("vsh");drawVs()};
  $("#mcmp").onclick=()=>{cA=name;if(cB===name)cB="";closeMd();goTab("compare");drawCompare()};
  $("#md").classList.add("on");
 }
@@ -1090,6 +1116,7 @@ function drawDraft(){
    if(en.mob>=2&&h.t.includes("cc")){s+=2;why.push(T("rVsMob"))}
    if(en.roles.x>=1&&h.r[0]==="a"){s+=2;why.push(T("rVsX"))}
    if(en.heal>=2&&h.t.includes("burst")){s+=2;why.push(T("rVsHeal"))}
+   DB2.forEach(en=>{const c=(CTR[en]||[]).find(x=>x[0]===h.n);if(c){s+=3+c[1];why.unshift(`${T("rCtr").replace("{h}",en)} (+${c[1].toFixed(1)})`)}});
    if(h.nw)s-=3;
    return {h,s,why};
   }).filter(x=>x.why.length).sort((a,b)=>b.s-a.s||a.h.n.localeCompare(b.h.n)).filter(function(x){this[laneOf(x.h)]=(this[laneOf(x.h)]||0)+1;return this[laneOf(x.h)]<=2}.bind({})).slice(0,8);
@@ -1196,6 +1223,23 @@ function drawQuiz(){
  $("#qagain").onclick=()=>{qi=0;qs={};drawQuiz()};
 }
 
+/* ================= KARŞI KAHRAMAN (istatistik) ================= */
+/* Kaynak: mlbbhub.com/counter derecelik maç verisi, 11 Aralık 2026. Değer: rakibe karşı kazanma oranı avantajı (yüzde puan). */
+const CTR={"Alice":[["Angela",4.7],["Karrie",4.1],["Floryn",4.0],["Estes",3.9],["Diggie",3.6],["Edith",3.5]],"Alpha":[["Benedetta",4.0],["X.Borg",3.3],["Valir",2.6],["Angela",2.5],["Lylia",2.4],["Kaja",2.4]],"Aldous":[["Esmeralda",3.5],["Cyclops",2.7],["Melissa",2.6],["Angela",2.5],["Estes",2.4],["Obsidia",2.3]],"Aamon":[["Gloo",4.5],["Lolita",3.6],["Masha",3.0],["Silvanna",2.6],["Hayabusa",2.6],["Gusion",2.1]],"Akai":[["Marcel",3.3],["Yve",3.1],["Esmeralda",2.8],["Kaja",2.7],["Alice",2.6],["Cici",2.4]],"Angela":[["Lolita",3.7],["Franco",2.9],["Edith",2.1],["Silvanna",2.1],["Minsitthar",1.9]],"Argus":[["Baxia",3.7],["Barats",3.7],["Terizla",3.0],["Uranus",2.6],["Ruby",2.4],["Tigreal",2.1]],"Alucard":[["Thamuz",2.8],["Barats",2.7],["Fredrinn",2.6],["Khufra",2.6],["Minsitthar",2.5],["Akai",2.2]],"Aulus":[["Alice",2.6],["Floryn",2.5],["Yve",2.2],["Estes",2.0],["Balmond",1.8]],"Badang":[["Karina",2.4],["Esmeralda",2.2],["Phoveus",2.1],["Lolita",1.9],["Diggie",1.8]],"Atlas":[["Marcel",5.4],["Wanwan",4.0],["Ling",3.3],["Alice",3.2],["Valentina",3.0],["Lancelot",2.7]],"Arlott":[["Argus",2.3],["Lukas",2.2],["Phoveus",2.1],["Zhask",2.0],["Saber",1.7]],"Barats":[["X.Borg",5.3],["Gord",3.4],["Alice",3.3],["Yve",3.0],["Valir",2.7],["Beatrix",2.6]],"Aurora":[["Benedetta",1.8],["Belerick",1.6],["Gatotkaca",1.5],["Yve",1.5],["Yin",1.4]],"Balmond":[["Cici",4.6],["X.Borg",3.8],["Angela",3.7],["Valir",3.2],["Estes",3.0],["Karrie",2.6]],"Bane":[["Lolita",4.3],["Hanzo",2.0],["Nolan",1.8],["Helcurt",1.8],["Novaria",1.7]],"Baxia":[["X.Borg",5.3],["Lolita",4.8],["Lesley",3.3],["Granger",2.4],["Kaja",2.4],["Bane",2.3]],"Benedetta":[["Phoveus",3.0],["Mathilda",2.9],["Obsidia",2.7],["Saber",2.4],["Bruno",2.3],["Zilong",1.9]],"Beatrix":[["Wanwan",2.5],["Granger",2.4],["Moskov",2.4],["Saber",2.2],["Khufra",2.1],["Irithel",2.1]],"Belerick":[["Marcel",3.4],["Xavier",3.1],["Beatrix",2.9],["Brody",2.9],["Lesley",2.8],["Leomord",2.2]],"Brody":[["Saber",2.2],["Barats",2.2],["Masha",2.1],["Khufra",2.0],["Diggie",1.9]],"Carmilla":[["Valentina",3.8],["X.Borg",2.8],["Lesley",2.2],["Natalia",2.1],["Benedetta",2.0]],"Bruno":[["Lolita",3.5],["Lesley",3.3],["Karina",2.7],["Saber",2.6],["Aamon",2.4],["Layla",2.2]],"Cecilion":[["Ixia",2.0],["Hayabusa",1.6],["Hanzo",1.6],["Joy",1.5],["Lunox",1.5]],"Chang'e":[["Lolita",5.9],["Gloo",2.9],["Esmeralda",2.8],["Zhuxin",2.6],["Atlas",2.3],["Claude",2.3]],"Chip":[["Baxia",3.9],["Carmilla",3.2],["Marcel",3.2],["Alice",2.9],["Faramis",2.7],["Balmond",2.7]],"Chou":[["Esmeralda",2.5],["Phoveus",2.5],["Cyclops",2.3],["Lukas",1.8],["Khufra",1.6]],"Cici":[["Aamon",4.0],["Estes",3.8],["X.Borg",3.1],["Masha",2.7],["Zilong",2.7],["Arlott",2.6]],"Claude":[["Lesley",4.0],["Aamon",2.8],["Baxia",2.2],["Edith",1.9],["Natalia",1.8]],"Clint":[["Fanny",2.9],["Alice",1.7],["Harith",1.5],["Saber",1.5],["Joy",1.4]],"Diggie":[["Hanzo",4.1],["Franco",3.5],["Layla",3.5],["Zhask",3.2],["Estes",3.2],["Chang'e",3.1]],"Cyclops":[["Lolita",9.0],["Estes",3.9],["Minotaur",2.9],["Atlas",2.7],["Ixia",2.6],["Popol and Kupa",2.2]],"Dyrroth":[["Johnson",2.0],["Thamuz",1.9],["Nana",1.9],["Argus",1.8],["Minsitthar",1.8],["Pharsa",1.2]],"Esmeralda":[["Lunox",3.3],["Dyrroth",3.3],["Lesley",3.2],["Natan",3.1],["Fredrinn",2.8],["Julian",2.5]],"Fanny":[["Moskov",2.8],["Badang",2.6],["Bruno",2.6],["Franco",2.5],["Phoveus",2.4],["Chou",2.4]],"Edith":[["Lolita",6.3],["Beatrix",2.8],["Valir",2.2],["Karina",2.1],["Sun",2.0],["Layla",1.8]],"Eudora":[["Atlas",3.1],["Masha",3.0],["Barats",2.5],["Aulus",2.4],["Leomord",1.9],["Aurora",1.4]],"Estes":[["Ixia",5.5],["Beatrix",5.1],["Sora",4.6],["Nolan",4.2],["Atlas",3.2],["Luo Yi",3.2]],"Faramis":[["Estes",4.1],["Alice",3.7],["Angela",3.5],["Odette",3.2],["Floryn",3.0],["Alucard",2.7]],"Fredrinn":[["Valir",4.2],["Diggie",3.1],["Gord",3.1],["Alpha",2.6],["Ixia",2.5],["Balmond",2.2]],"Floryn":[["Lolita",3.4],["Yin",3.0],["Ixia",2.8],["Franco",2.6],["Eudora",2.5],["Silvanna",2.4]],"Freya":[["Obsidia",4.0],["Minsitthar",3.9],["Alpha",2.2],["Nana",1.9],["Edith",1.9],["Vexana",1.3]],"Franco":[["Hanzo",2.5],["Sun",2.5],["Chip",2.4],["Atlas",2.2],["Johnson",2.1],["Tigreal",2.0]],"Gatotkaca":[["X.Borg",3.3],["Uranus",3.0],["Lesley",2.9],["Gloo",2.3],["Aldous",2.3],["Hylos",2.1]],"Gord":[["Natalia",3.4],["Ling",2.8],["Benedetta",2.4],["Helcurt",2.2],["Wanwan",2.1],["Harley",2.0]],"Gloo":[["Faramis",5.7],["Moskov",5.0],["Natan",4.8],["Lunox",4.0],["Alice",3.9],["Ruby",3.9]],"Guinevere":[["Diggie",2.5],["Khufra",2.4],["Joy",2.2],["Wanwan",2.2],["Argus",2.2],["Sora",1.7]],"Granger":[["Hilda",3.4],["Fanny",3.4],["Akai",2.4],["Uranus",2.2],["Esmeralda",2.0],["Jawhead",1.9]],"Grock":[["Alice",2.8],["Marcel",2.5],["Kaja",2.4],["Esmeralda",2.4],["Angela",2.3]],"Gusion":[["Lolita",2.5],["Roger",2.4],["Khufra",1.8],["Eudora",1.8],["Leomord",1.7]],"Hanabi":[["Lolita",3.6],["Beatrix",3.3],["Wanwan",2.8],["Benedetta",2.6],["Joy",2.6],["Khaleed",2.5]],"Harith":[["Phoveus",5.0],["Edith",3.6],["Alucard",2.7],["Minsitthar",2.7],["Odette",2.5],["Freya",2.1]],"Hanzo":[["Natalia",5.2],["Ling",3.2],["Helcurt",2.7],["Sun",2.7],["Aldous",2.6],["Hirara",2.6]],"Hayabusa":[["Fredrinn",2.8],["Saber",2.3],["Baxia",2.0],["Zhask",2.0],["Khufra",1.8]],"Harley":[["Uranus",5.1],["Sun",3.3],["Gloo",2.6],["Roger",2.5],["Hilda",2.3],["Popol and Kupa",2.2]],"Hylos":[["X.Borg",3.9],["Valir",2.7],["Rafaela",2.7],["Cici",2.5],["Lesley",2.5],["Kimmy",2.4]],"Helcurt":[["Chip",3.9],["Obsidia",3.1],["Karina",3.1],["Mathilda",2.7],["Hilda",2.7],["Aldous",2.7]],"Hilda":[["Esmeralda",2.8],["Zhuxin",2.6],["Karrie",2.6],["Khufra",2.6],["Lunox",2.4],["Carmilla",2.0]],"Hirara":[["Natalia",2.7],["Phoveus",2.5],["Bruno",2.2],["Diggie",2.0],["Valentina",2.0]],"Irithel":[["Brody",2.8],["Saber",2.4],["Eudora",2.2],["Bruno",2.1],["Miya",2.1]],"Ixia":[["Wanwan",4.3],["Natalia",3.7],["Hanzo",3.1],["Yin",2.9],["Atlas",2.8],["Kadita",2.8]],"Jawhead":[["Sun",4.1],["Gloo",3.4],["Esmeralda",3.4],["Lolita",3.2],["Popol and Kupa",2.4]],"Johnson":[["Gloo",4.1],["Alice",2.9],["Marcel",2.8],["Belerick",2.8],["Lylia",2.7],["Kagura",2.6]],"Joy":[["Moskov",3.8],["Melissa",2.9],["Bruno",2.8],["Edith",2.4],["Fredrinn",2.4],["Brody",2.4]],"Julian":[["Guinevere",2.0],["Yve",1.8],["Minsitthar",1.7],["Lolita",1.6],["Beatrix",1.5]],"Kagura":[["Harith",2.3],["Phoveus",2.1],["Freya",2.0],["Chip",1.8],["Valentina",1.7]],"Kalea":[["Hanabi",2.4],["Miya",2.1],["Phoveus",2.1],["Minsitthar",2.0],["Balmond",2.0]],"Kaja":[["Odette",4.1],["Lunox",3.7],["Chip",2.2],["Zhask",2.1],["Saber",1.9]],"Karina":[["Granger",5.2],["Brody",4.4],["Lunox",3.6],["Clint",3.3],["Hirara",2.8],["Paquito",2.4]],"Karrie":[["Sun",3.0],["Lolita",2.9],["Argus",2.8],["Minsitthar",2.7],["Popol and Kupa",2.1],["Hayabusa",1.9]],"Khaleed":[["Joy",3.4],["Phoveus",2.9],["Fredrinn",2.4],["Lesley",2.3],["Marcel",2.1]],"Khufra":[["Zhuxin",3.5],["Alice",3.3],["Minotaur",2.7],["Marcel",2.6],["Estes",2.4],["Bane",2.3]],"Kimmy":[["Karina",3.3],["Lolita",3.0],["Fanny",2.7],["Natalia",2.3],["Kaja",2.0],["Arlott",2.0]],"Layla":[["Atlas",3.8],["Sun",3.1],["Johnson",3.1],["Hylos",2.3],["Lolita",2.2],["Hanzo",2.1]],"Kadita":[["Marcel",2.6],["Wanwan",2.2],["Alice",2.1],["Faramis",1.6],["Phoveus",1.6]],"Lapu-Lapu":[["Esmeralda",3.2],["Harith",2.3],["Yve",2.1],["Claude",2.0],["Wanwan",1.6],["Suyou",1.4]],"Leomord":[["Melissa",3.0],["Valir",2.7],["Karrie",2.4],["Zhuxin",2.4],["Hanzo",2.0]],"Lesley":[["Masha",3.3],["Estes",2.7],["Popol and Kupa",2.5],["Gloo",2.5],["Sun",2.4],["Tigreal",2.0]],"Ling":[["Natalia",5.3],["Saber",4.1],["Lukas",3.1],["Floryn",3.1],["Bruno",3.0],["Karina",3.0]],"Lolita":[["Yve",6.6],["Zhuxin",6.0],["Kadita",5.4],["Aurora",5.3],["Esmeralda",5.1],["Cecilion",4.8]],"Lancelot":[["Angela",3.0],["Marcel",2.4],["Floryn",2.2],["Estes",2.1],["Alucard",1.9]],"Lukas":[["Valentina",2.8],["Balmond",2.7],["Minsitthar",2.6],["Phoveus",2.6],["Alice",2.2]],"Lunox":[["Saber",3.8],["Argus",2.9],["Fredrinn",2.5],["Granger",2.2],["Ruby",2.1],["Guinevere",2.0]],"Luo Yi":[["Benedetta",2.6],["Novaria",2.2],["Kaja",2.1],["Yve",2.0],["Beatrix",1.8]],"Lylia":[["Joy",2.8],["Mathilda",2.5],["Harith",1.8],["Kaja",1.6],["Valentina",1.5]],"Martis":[["X.Borg",4.1],["Minsitthar",2.8],["Marcel",2.4],["Balmond",2.0],["Alice",1.7],["Chang'e",1.6]],"Marcel":[["Floryn",5.0],["Angela",4.7],["Lesley",3.7],["Esmeralda",3.4],["Estes",3.1],["Aamon",2.9]],"Masha":[["Estes",3.6],["Freya",3.4],["Floryn",2.4],["Bruno",2.1],["Melissa",2.1],["Lukas",1.9]],"Minotaur":[["Beatrix",2.5],["Alice",2.4],["Zhuxin",2.3],["Ixia",2.0],["Freya",1.9]],"Minsitthar":[["Natalia",3.7],["Yin",3.4],["Aulus",2.6],["Yu Zhong",2.4],["Baxia",2.3]],"Mathilda":[["Esmeralda",3.9],["Odette",3.7],["Alucard",3.4],["Cyclops",2.9],["Lolita",2.9],["Melissa",2.7]],"Melissa":[["Belerick",2.4],["Harley",2.0],["Vale",1.9],["Terizla",1.9],["Ixia",1.8],["Pharsa",1.5]],"Miya":[["Belerick",3.8],["Gatotkaca",2.6],["Grock",1.6],["Lylia",1.6],["Thamuz",1.5]],"Moskov":[["Hanabi",2.2],["Miya",2.1],["Martis",2.1],["Cyclops",2.0],["Alpha",2.0]],"Nana":[["Gloo",2.8],["Atlas",2.6],["Hylos",2.0],["Esmeralda",1.9],["Akai",1.7],["Yi Sun-shin",1.4]],"Natalia":[["Cyclops",5.1],["Mathilda",4.9],["Karina",4.6],["Rafaela",3.7],["Paquito",3.6],["Saber",3.4]],"Natan":[["Irithel",2.3],["Granger",2.2],["Lolita",2.1],["Arlott",2.0],["Fanny",2.0],["Nolan",2.0]],"Novaria":[["Natalia",3.0],["Ling",2.8],["Aldous",2.1],["Hilda",2.0],["Gloo",1.9]],"Nolan":[["Saber",3.7],["Natalia",3.7],["Masha",1.9],["Hayabusa",1.9],["Chip",1.8],["Jawhead",1.7]],"Obsidia":[["Baxia",4.4],["Zhuxin",3.5],["Diggie",3.3],["Layla",2.8],["Yve",2.6]],"Odette":[["Gatotkaca",2.9],["Nana",2.8],["Vale",2.8],["Atlas",2.7],["Alpha",2.7],["Edith",2.5]],"Paquito":[["Esmeralda",3.0],["Khufra",2.7],["Melissa",2.1],["Phoveus",1.8],["Fredrinn",1.7]],"Phoveus":[["X.Borg",4.2],["Minsitthar",4.1],["Esmeralda",3.7],["Alpha",3.4],["Alice",3.4],["Barats",3.2]],"Pharsa":[["Masha",2.0],["Gloo",1.9],["Mathilda",1.6],["Natalia",1.6],["Zetian",1.5]],"Rafaela":[["Sora",2.6],["Ixia",2.3],["Odette",2.2],["Eudora",2.1],["Layla",2.0],["Vale",2.0]],"Ruby":[["X.Borg",3.6],["Phoveus",2.8],["Lolita",2.4],["Arlott",1.8],["Barats",1.8],["Yi Sun-shin",1.4]],"Popol and Kupa":[["Alice",2.8],["Natan",2.7],["Carmilla",2.7],["Sora",2.7],["Atlas",2.6],["Luo Yi",2.4]],"Roger":[["Yve",2.4],["Leomord",2.3],["Valentina",2.1],["Hirara",2.0],["Khaleed",1.9]],"Saber":[["Balmond",3.6],["Baxia",3.2],["Miya",3.2],["Sun",3.1],["Leomord",3.0],["Alpha",3.0]],"Sora":[["Phoveus",2.4],["Khufra",2.1],["Melissa",2.0],["Alice",2.0],["Martis",1.7]],"Selena":[["Chip",2.9],["Gloo",2.4],["Phoveus",2.2],["Popol and Kupa",2.0],["Fredrinn",1.7]],"Silvanna":[["Edith",3.5],["Barats",3.2],["Benedetta",3.1],["Ling",3.1],["Khufra",3.0],["Lapu-Lapu",3.0]],"Sun":[["Natan",6.0],["Joy",4.5],["Marcel",3.7],["Ruby",3.6],["Faramis",3.4],["Kimmy",3.4]],"Suyou":[["Harith",2.0],["Harley",1.7],["Gusion",1.5],["Silvanna",1.3],["Xavier",1.3]],"Terizla":[["X.Borg",4.4],["Yve",3.2],["Valir",2.4],["Angela",2.1],["Karrie",1.9]],"Thamuz":[["Cici",4.9],["Valir",3.0],["Benedetta",2.5],["Irithel",2.2],["Wanwan",1.9],["Luo Yi",1.9]],"Tigreal":[["Alice",3.6],["X.Borg",2.8],["Valir",2.5],["Zetian",2.4],["Aulus",2.2],["Terizla",1.9]],"Uranus":[["Dyrroth",3.3],["Aldous",3.2],["Lunox",2.7],["Karrie",2.6],["Estes",2.5],["Xavier",2.1]],"Vale":[["Gloo",2.6],["Hilda",2.5],["Lapu-Lapu",2.2],["Atlas",2.2],["Hylos",2.1],["Khaleed",2.0]],"Valir":[["Rafaela",3.4],["Kaja",3.3],["Mathilda",3.1],["Lolita",3.1],["Helcurt",3.1],["Diggie",2.7]],"Valentina":[["Silvanna",3.1],["Phoveus",2.8],["Marcel",2.6],["Dyrroth",2.6],["Saber",2.5],["Johnson",2.2]],"Vexana":[["Alice",2.6],["Marcel",2.6],["X.Borg",2.3],["Benedetta",2.0],["Natalia",1.9]],"Wanwan":[["Phoveus",6.3],["Faramis",3.7],["Lunox",3.7],["Cyclops",3.3],["Bruno",3.2],["Khufra",2.9]],"X.Borg":[["Mathilda",4.0],["Benedetta",4.0],["Helcurt",3.7],["Floryn",3.6],["Ling",3.5],["Paquito",3.3]],"Yi Sun-shin":[["Karina",1.9],["Uranus",1.8],["Lolita",1.8],["Xavier",1.4],["Baxia",1.4]],"Xavier":[["Natalia",4.7],["Helcurt",3.1],["Lolita",2.8],["Aldous",2.3],["Angela",2.1],["Aamon",2.0]],"Yin":[["Wanwan",4.5],["Esmeralda",3.4],["Hilda",2.7],["Gloo",2.6],["Irithel",2.5],["Uranus",2.5]],"Yu Zhong":[["Masha",2.1],["Lunox",1.9],["Diggie",1.9],["Wanwan",1.8],["Claude",1.7]],"Yve":[["Fanny",3.6],["Freya",3.2],["Karina",2.8],["Granger",2.4],["Kalea",2.3],["Selena",2.2]],"Zetian":[["Valentina",2.8],["Harith",2.1],["Diggie",1.9],["Floryn",1.8],["Gloo",1.8]],"Zhask":[["Natan",3.4],["Alice",2.9],["Belerick",2.8],["Uranus",2.8],["Estes",2.4],["Vexana",1.9]],"Zhuxin":[["Diggie",4.1],["Arlott",2.4],["Nolan",2.1],["Hayabusa",2.0],["Faramis",2.0]],"Zilong":[["Johnson",2.9],["Chip",2.8],["Karina",2.6],["Tigreal",2.4],["Atlas",2.4],["Gatotkaca",2.3]]};
+Object.assign(UI.tr,{tV:"Karşı Kahraman",vT:"Karşı Kahraman Bul",vP:"Rakipteki kahramanı seç, ona karşı derecelik maçlarda en iyi sonuç veren kahramanları gör.",vNone:"Bu kahraman için henüz yeterli maç verisi yok.",vPick:"Rakip kahramanı seç.",vEdge:"avantaj",vAgainst:"karşısında",vSrc:"Veri: <a href='https://mlbbhub.com/counter' target='_blank' rel='noopener'>mlbbhub.com</a> derecelik maç istatistikleri, 11 Aralık 2026. Avantaj puanı, bu kahramanın o rakibe karşı kendi ortalamasından kaç puan daha fazla kazandığını gösterir. +2 puan küçük ama anlamlı, +4 ve üstü güçlü bir avantajdır. Kazanmayı garanti etmez; oyuncu becerisi ve takım daha belirleyicidir.",vTop:"Bu kahramana karşı iyi kahramanlar",vAll:"Tümünü gör",rCtr:"{h} karşısında avantajlı"});
+Object.assign(UI.en,{tV:"Counter Heroes",vT:"Find Counter Heroes",vP:"Pick the enemy hero and see which heroes win most against it in ranked matches.",vNone:"Not enough match data for this hero yet.",vPick:"Pick the enemy hero.",vEdge:"edge",vAgainst:"vs",vSrc:"Data: <a href='https://mlbbhub.com/counter' target='_blank' rel='noopener'>mlbbhub.com</a> ranked match stats, 11 Dec 2026. The edge shows how many points more this hero wins against that enemy than its own average. +2 is small but meaningful, +4 or more is a strong edge. It doesn't guarantee a win; skill and team matter more.",vTop:"Good heroes against this hero",vAll:"See all",rCtr:"Edge vs {h}"});
+let vsH="";
+function drawVs(){
+ heroBtn($("#vsHero"),vsH,n=>{vsH=n;drawVs()});
+ const R=$("#vsres");
+ if(!vsH){R.innerHTML=`<div class="empty" style="margin-top:12px">${T("vPick")}</div>`;return}
+ const list=CTR[vsH];
+ if(!list||!list.length){R.innerHTML=`<div class="empty" style="margin-top:12px">${T("vNone")}</div>`;return}
+ const mx=Math.max(...list.map(x=>x[1]));
+ R.innerHTML=`<div class="vlist">${list.map(([n,e],i)=>{const h=HB(n);return `<div class="vc" data-n="${esc(n)}"><span class="rk">${i+1}</span>${avatar(h,52)}<div class="inf"><b>${n}</b><small>${h.r.map(RN).join(" · ")} · ${X(LANES[laneOf(h)])}</small><div class="eb"><i style="width:${Math.round(e/mx*100)}%"></i></div></div><div class="ev">+${e.toFixed(1)}<small>${T("vEdge")}</small></div></div>`}).join("")}</div><p class="src">${T("vSrc")}</p>`;
+ R.querySelectorAll(".vc").forEach(c=>c.onclick=()=>openHero(c.dataset.n));
+}
+
 /* ================= KARŞILAŞTIRMA ================= */
 let cA="",cB="";
 function drawCompare(){
@@ -1239,7 +1283,7 @@ function drawGuide(){
  $("#gd").innerHTML=GUIDE.map((g,i)=>`<details class="gs" ${open[i]||(!open.length&&i===0)?"open":""}><summary><span class="gnum">${i+1}</span>${X(g[0])}</summary><div class="gb">${X(g[1])}</div></details>`).join("");
 }
 
-function drawExtras(){drawDraft();drawSim();drawQuiz();drawCompare();drawGuide();if($("#pk").classList.contains("on"))drawPk()}
+function drawExtras(){drawVs();drawDraft();drawSim();drawQuiz();drawCompare();drawGuide();if($("#pk").classList.contains("on"))drawPk()}
 
 /* ================= HATA BİLDİR ================= */
 let rType="rt1";
